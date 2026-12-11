@@ -7,6 +7,7 @@ import { ForgotPasswordPage } from './auth/ForgotPasswordPage'
 import { AccessCodePage } from './auth/AccessCodePage'
 import { LandingPage } from './marketing/LandingPage'
 import { LegalPage } from './marketing/LegalPage'
+import { SocietyPage } from './marketing/SocietyPage'
 import { SignupPage } from './marketing/SignupPage'
 import { AccountDeletePage, AccountDeleteConfirmPage } from './marketing/AccountDeletePage'
 import { ResetPasswordPage } from './auth/ResetPasswordPage'
@@ -77,6 +78,10 @@ export function App() {
       {/* Any other policy page an admin creates is reachable here without a
           code change — that is the point of keeping the text in the admin. */}
       <Route path="/legal/:slug" element={<LegalPage />} />
+      {/* A society's public page, written by its officers — what a would-be
+          member reads before asking to join. Public, signed in or not. The
+          server fills its link-preview tags (core.views_web). */}
+      <Route path="/c/:slug" element={<SocietyPage />} />
 
       <Route
         path="/console/*"

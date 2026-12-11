@@ -150,6 +150,43 @@ function DraftLoader({ id, onClose, onSent }: { id: number; onClose: () => void;
   return <Composer draft={data} onClose={onClose} onSent={onSent} />
 }
 
+// ── Ready-written announcements ─────────────────────────────────────────────
+/**
+ * Announcements the team sends more than once in spirit: a new feature every
+ * society's officers should act on. Picking one fills the composer; nothing
+ * goes until the usual Send… and confirm. Placeholders are filled per
+ * recipient on the server (platform_admin.mailing.personalise).
+ */
+const STARTERS: { key: string; label: string; audience: EmailAudience; subject: string; body: () => string }[] = [
+  {
+    key: 'public-page',
+    label: 'New feature: public cooperative page',
+    audience: 'all',
+    subject: 'New: a public page for {{cooperative}}',
+    body: () => `Dear {{name}},
+
+{{cooperative}} now has its own public page — a place where people who want to join can read about your society before they ask.
+
+**Your page:** [{{public_page}}]({{public_page}})
+
+It shows your name, logo, location and contact details already. To make it useful, please add:
+
+- **About the society** — who you are and what you do
+- **Who can join** — eligibility, entrance fee, share capital, minimum savings
+- **What members get** — loans, savings, dividends, anything else
+- A one-line tagline, the year you were founded and your website
+
+**How:** sign in to your console, open **Settings**, and click **Edit** on the **Public page** card: [${window.location.origin}/console/settings](${window.location.origin}/console/settings)
+
+You choose whether to show your member count and your savings and loan products, and you can switch the page off at any time. The "Ask to join" button on the page sends requests straight to your Join requests queue, as before.
+
+Share the link on WhatsApp, on flyers or at your next meeting.
+
+Warm regards,
+The CooperativeOS team`,
+  },
+]
+
 // ── Compose ─────────────────────────────────────────────────────────────────
 function Composer({
   draft,
@@ -293,6 +330,28 @@ function Composer({
   return (
     <Modal open onClose={onClose} title={id ? 'Edit draft' : 'New email'} width={760}>
       <div className="max-h-[72vh] space-y-4 overflow-y-auto pr-1">
+        {!id && !subject.trim() && !body.trim() && (
+          <div className="rounded-lg border border-dashed border-line bg-sand/40 px-3 py-2.5">
+            <div className="mb-1.5 text-[12px] font-semibold uppercase tracking-wide text-muted">Start from</div>
+            <div className="flex flex-wrap gap-2">
+              {STARTERS.map((st) => (
+                <button
+                  key={st.key}
+                  type="button"
+                  onClick={() => {
+                    setAudience(st.audience)
+                    setSubject(st.subject)
+                    setBody(st.body())
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 text-[13px] text-ink-soft hover:border-green hover:text-green"
+                >
+                  <Icon name="campaign" size={15} />
+                  {st.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <Field label="To">
           <div className="grid gap-2 sm:grid-cols-2">
             {AUDIENCES.map((a) => (
@@ -377,7 +436,7 @@ function Composer({
         </Field>
         <Field
           label="Message"
-          hint="Plain text. A blank line starts a paragraph, “- ” a bullet, **bold**, [text](https://…) a link. {{name}} and {{cooperative}} are filled in for each person."
+          hint="Plain text. A blank line starts a paragraph, “- ” a bullet, **bold**, [text](https://…) a link. {{name}}, {{cooperative}} and {{public_page}} (the society’s public page link) are filled in for each person."
         >
           <textarea rows={10} value={body} onChange={(e) => setBody(e.target.value)} className="input" />
         </Field>

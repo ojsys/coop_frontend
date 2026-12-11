@@ -175,6 +175,8 @@ export function SettingsPage() {
 
         <SubscriptionCard />
 
+        <PublicPageCard coop={coop.data} canManage={canManage} />
+
         <Card>
           <CardHeader
             title="Branding"
@@ -873,5 +875,193 @@ function Row({ label, value, tone }: { label: string; value: string; tone?: stri
       <span className="text-muted">{label}</span>
       <span className={`font-medium ${tone ?? 'text-ink'}`}>{value}</span>
     </div>
+  )
+}
+
+// ── Public page ─────────────────────────────────────────────────────────────
+/**
+ * The society's public page, /c/<slug>: what a would-be member reads before
+ * asking to join. Everything written here is public.
+ */
+function PublicPageCard({ coop, canManage }: { coop?: Cooperative; canManage: boolean }) {
+  const toast = useToast()
+  const [editing, setEditing] = useState(false)
+  if (!coop) {
+    return (
+      <Card>
+        <CardHeader title="Public page" />
+        <p className="py-2 text-sm text-muted">Loading…</p>
+      </Card>
+    )
+  }
+  const url = `${window.location.origin}/c/${coop.slug}`
+  const hiddenBecause =
+    coop.status !== 'active'
+      ? 'The society is not live, so the page is hidden.'
+      : coop.publicly_listed === false
+        ? 'The platform has unlisted this society, so the page is hidden.'
+        : coop.public_page_enabled === false
+          ? 'Switched off. Turn it on under Edit.'
+          : null
+  const missing = [
+    !coop.about?.trim() && 'an about section',
+    !coop.eligibility?.trim() && 'who can join',
+    !coop.tagline?.trim() && 'a one-line tagline',
+  ].filter(Boolean) as string[]
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url)
+      toast('Link copied')
+    } catch {
+      toast('Could not copy — select the link instead', 'error')
+    }
+  }
+
+  return (
+    <Card>
+      <CardHeader
+        title="Public page"
+        subtitle="What people see before they ask to join"
+        action={
+          canManage ? (
+            <Button size="sm" variant="secondary" icon="edit" onClick={() => setEditing(true)}>
+              Edit
+            </Button>
+          ) : undefined
+        }
+      />
+      <div className="space-y-3">
+        <div className="flex items-center gap-2">
+          <Badge tone={hiddenBecause ? 'neutral' : 'green'} dot>
+            {hiddenBecause ? 'Hidden' : 'Live'}
+          </Badge>
+          {hiddenBecause && <span className="text-[13px] text-muted">{hiddenBecause}</span>}
+        </div>
+        <div className="flex items-center gap-2 rounded-lg border border-line bg-paper px-3 py-2">
+          <Icon name="public" size={17} className="shrink-0 text-muted-2" />
+          <span className="min-w-0 flex-1 truncate font-mono text-[12px] text-ink-soft">{url}</span>
+          <button type="button" onClick={copy} className="rounded p-1 text-muted-2 hover:text-ink" title="Copy link">
+            <Icon name="content_copy" size={16} />
+          </button>
+          {!hiddenBecause && (
+            <a href={url} target="_blank" rel="noopener noreferrer" className="rounded p-1 text-muted-2 hover:text-ink" title="Open the page">
+              <Icon name="open_in_new" size={16} />
+            </a>
+          )}
+        </div>
+        {missing.length > 0 ? (
+          <p className="text-[13px] text-ink-soft">
+            <Icon name="tips_and_updates" size={15} className="mr-1 inline text-gold" />
+            Add {missing.join(', ').replace(/, ([^,]*)$/, ' and $1')} so people know whether to join.
+          </p>
+        ) : (
+          <p className="text-[13px] text-muted">Share the link on WhatsApp, flyers or your noticeboard.</p>
+        )}
+      </div>
+      {editing && <PublicPageModal coop={coop} onClose={() => setEditing(false)} />}
+    </Card>
+  )
+}
+
+function PublicPageModal({ coop, onClose }: { coop: Cooperative; onClose: () => void }) {
+  const update = useUpdateCooperative()
+  const toast = useToast()
+  const [form, setForm] = useState({
+    public_page_enabled: coop.public_page_enabled ?? true,
+    tagline: coop.tagline ?? '',
+    about: coop.about ?? '',
+    eligibility: coop.eligibility ?? '',
+    member_benefits: coop.member_benefits ?? '',
+    founded_year: coop.founded_year ? String(coop.founded_year) : '',
+    website: coop.website ?? '',
+    registration_no: coop.registration_no ?? '',
+    public_show_member_count: coop.public_show_member_count ?? false,
+    public_show_products: coop.public_show_products ?? true,
+  })
+  const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) =>
+    setForm((f) => ({ ...f, [k]: v }))
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault()
+    let website = form.website.trim()
+    if (website && !/^https?:\/\//i.test(website)) website = `https://${website}`
+    try {
+      await update.mutateAsync({
+        id: coop.id,
+        ...form,
+        website,
+        founded_year: form.founded_year.trim() ? Number(form.founded_year) : null,
+      })
+      toast('Public page saved')
+      onClose()
+    } catch (err) {
+      toast(apiErrorMessage(err, 'Could not save the public page'), 'error')
+    }
+  }
+
+  return (
+    <Modal open onClose={onClose} title="Edit public page" subtitle="Everything here can be read by anyone with the link" width={680}>
+      <form onSubmit={submit} className="space-y-3.5">
+        <div className="max-h-[64vh] space-y-3.5 overflow-y-auto pr-1">
+          <label className="flex items-start gap-2.5 rounded-lg border border-line bg-sand/50 px-3.5 py-3 text-[13px] text-ink-soft">
+            <input
+              type="checkbox"
+              checked={form.public_page_enabled}
+              onChange={(e) => set('public_page_enabled', e.target.checked)}
+              className="mt-0.5 accent-green"
+            />
+            <span>
+              <span className="font-medium text-ink">Show our public page</span>
+              <span className="block text-muted">Off hides it; your invite link and member app keep working.</span>
+            </span>
+          </label>
+          <Field label="Tagline" hint="One line under your name.">
+            <input value={form.tagline} maxLength={160} onChange={(e) => set('tagline', e.target.value)} className="input"
+              placeholder="Savings and low-interest loans for market traders in Ibadan" />
+          </Field>
+          <Field label="About the society" hint="Who you are, what you do, how long you have been doing it. A blank line starts a new paragraph.">
+            <textarea rows={5} maxLength={3000} value={form.about} onChange={(e) => set('about', e.target.value)} className="input" />
+          </Field>
+          <Field label="Who can join" hint="Who is eligible and what it takes — entrance fee, share capital, minimum monthly savings, documents.">
+            <textarea rows={4} maxLength={3000} value={form.eligibility} onChange={(e) => set('eligibility', e.target.value)} className="input" />
+          </Field>
+          <Field label="What members get" hint="Optional.">
+            <textarea rows={3} maxLength={3000} value={form.member_benefits} onChange={(e) => set('member_benefits', e.target.value)} className="input" />
+          </Field>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <Field label="Year founded">
+              <input inputMode="numeric" value={form.founded_year} maxLength={4}
+                onChange={(e) => set('founded_year', e.target.value.replace(/\D/g, ''))} className="input" placeholder="2012" />
+            </Field>
+            <Field label="Registration no.">
+              <input value={form.registration_no} onChange={(e) => set('registration_no', e.target.value)} className="input" />
+            </Field>
+            <Field label="Website">
+              <input value={form.website} onChange={(e) => set('website', e.target.value)} className="input" placeholder="society.coop" />
+            </Field>
+          </div>
+          <div className="space-y-2 rounded-lg border border-line px-3.5 py-3">
+            <label className="flex items-start gap-2.5 text-[13px] text-ink-soft">
+              <input type="checkbox" checked={form.public_show_member_count}
+                onChange={(e) => set('public_show_member_count', e.target.checked)} className="mt-0.5 accent-green" />
+              <span>Show how many members we have</span>
+            </label>
+            <label className="flex items-start gap-2.5 text-[13px] text-ink-soft">
+              <input type="checkbox" checked={form.public_show_products}
+                onChange={(e) => set('public_show_products', e.target.checked)} className="mt-0.5 accent-green" />
+              <span>List our savings and loan products (names, loan rates and terms)</span>
+            </label>
+          </div>
+          <p className="text-[12px] text-muted-2">
+            Your logo, colour, location and contact details come from the society profile and branding above.
+          </p>
+        </div>
+        <div className="flex justify-end gap-2 border-t border-line pt-3">
+          <Button type="button" variant="secondary" size="sm" onClick={onClose}>Cancel</Button>
+          <Button type="submit" size="sm" loading={update.isPending}>Save page</Button>
+        </div>
+      </form>
+    </Modal>
   )
 }

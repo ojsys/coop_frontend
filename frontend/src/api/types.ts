@@ -424,6 +424,16 @@ export interface Cooperative {
   join_link_enabled?: boolean
   /** Findable in the member signup search (on unless the platform unlisted it). */
   publicly_listed?: boolean
+  /** The public page at /c/<slug>, written by the officers. */
+  public_page_enabled?: boolean
+  tagline?: string
+  about?: string
+  eligibility?: string
+  member_benefits?: string
+  founded_year?: number | null
+  website?: string
+  public_show_member_count?: boolean
+  public_show_products?: boolean
   created_at: string
 }
 

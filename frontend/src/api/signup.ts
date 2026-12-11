@@ -64,6 +64,50 @@ export function useSocietySearch(query: string) {
   })
 }
 
+/** A society's public page (/c/<slug>), as its officers wrote it. */
+export interface PublicSocietyProfile extends PublicSociety {
+  logo: string | null
+  brand_color: string
+  coop_type: string
+  registration_no: string
+  tagline: string
+  about: string
+  eligibility: string
+  member_benefits: string
+  founded_year: number | null
+  website: string
+  contact_email: string
+  contact_phone: string
+  contact_address: string
+  /** The tagline, or a line built from the profile when there is none. */
+  summary: string
+  /** KYC approved by the platform. */
+  verified: boolean
+  /** Null unless the officers chose to show it. */
+  member_count: number | null
+  /** Null unless the officers chose to show them. */
+  products: {
+    loans: { name: string; interest_rate: string; max_term_months: number }[]
+    savings: { name: string; description: string }[]
+  } | null
+}
+
+/** 404 — no such society, or one whose page is hidden — is not retried. */
+export function usePublicSociety(slug: string | undefined) {
+  return useQuery({
+    queryKey: ['public-society', slug],
+    queryFn: async () => {
+      const { data } = await api.get<PublicSocietyProfile>(
+        `/public/societies/${encodeURIComponent(slug!)}/`,
+      )
+      return data
+    },
+    enabled: Boolean(slug),
+    retry: false,
+    staleTime: 5 * 60_000,
+  })
+}
+
 /** The society behind an invite link (/join/<code>). 404 — an unknown code, a
  *  link the officers switched off or a society that isn't live — is not
  *  retried: it won't start resolving on the second attempt. */

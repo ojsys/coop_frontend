@@ -13,6 +13,7 @@ import {
   useApplyForCooperative,
   useJoinAnother,
   useJoinLink,
+  usePublicSociety,
   useRequestToJoin,
   useSocietySearch,
   type PublicSociety,
@@ -55,8 +56,11 @@ export function SignupPage() {
   const { code } = useParams<{ code: string }>()
   const [params] = useSearchParams()
   // /signup?as=refer is the homepage's refer-and-earn button.
+  // /signup?society=<slug> is the "Ask to join" button on a society's public
+  // page: the member form, with that society chosen.
+  const societySlug = params.get('society') || undefined
   const [mode, setMode] = useState<Mode>(
-    code ? 'member' : params.get('as') === 'refer' ? 'refer' : 'choose')
+    code || societySlug ? 'member' : params.get('as') === 'refer' ? 'refer' : 'choose')
   // A referrer's link (/signup?ref=CODE). Kept in the browser so the credit
   // survives a detour round the site before the society signs up.
   const ref = params.get('ref')
@@ -135,7 +139,7 @@ export function SignupPage() {
 
           {mode === 'choose' && <Chooser onPick={setMode} />}
           {mode === 'society' && <CooperativeApplication onBack={() => setMode('choose')} />}
-          {mode === 'member' && <MemberJoin joinCode={code} onBack={() => setMode('choose')} />}
+          {mode === 'member' && <MemberJoin joinCode={code} societySlug={societySlug} onBack={() => setMode('choose')} />}
           {mode === 'refer' && <ReferrerSignup onBack={() => setMode('choose')} />}
 
           <p className="mt-8 hidden border-t border-line pt-5 text-sm text-muted lg:block">
@@ -623,7 +627,15 @@ function ReferrerSignup({ onBack }: { onBack: () => void }) {
 }
 
 // ── A member joining ────────────────────────────────────────────────────────
-function MemberJoin({ joinCode, onBack }: { joinCode?: string; onBack: () => void }) {
+function MemberJoin({
+  joinCode,
+  societySlug,
+  onBack,
+}: {
+  joinCode?: string
+  societySlug?: string
+  onBack: () => void
+}) {
   const join = useRequestToJoin()
   // Already signed in (a member of another society, following an invite):
   // ask with that account. No details to retype and no second account.
@@ -633,8 +645,11 @@ function MemberJoin({ joinCode, onBack }: { joinCode?: string; onBack: () => voi
   const [query, setQuery] = useState('')
   const [picked, setPicked] = useState<PublicSociety | null>(null)
   // The invite link's society stands until the visitor picks another.
-  const [useInvite, setUseInvite] = useState(Boolean(joinCode))
-  const invite = useJoinLink(useInvite ? joinCode : undefined)
+  // So does the society whose public page sent them here.
+  const [useInvite, setUseInvite] = useState(Boolean(joinCode || societySlug))
+  const linked = useJoinLink(useInvite ? joinCode : undefined)
+  const fromPage = usePublicSociety(useInvite && !joinCode ? societySlug : undefined)
+  const invite = joinCode ? linked : fromPage
   const invited = useInvite ? invite.data ?? null : null
   const society = picked ?? invited
   const setSociety = (s: PublicSociety | null) => {
@@ -711,8 +726,9 @@ function MemberJoin({ joinCode, onBack }: { joinCode?: string; onBack: () => voi
         <div className="mb-4 flex items-start gap-2 rounded-md border border-line bg-card px-3.5 py-3 text-sm text-ink-soft">
           <Icon name="link_off" size={18} className="mt-0.5 shrink-0 text-muted" />
           <span>
-            This invite link isn’t active any more. Ask an officer for a new
-            one, or search for your cooperative below.
+            {joinCode
+              ? 'This invite link isn’t active any more. Ask an officer for a new one, or search for your cooperative below.'
+              : 'We couldn’t find that cooperative. Search for it by name below.'}
           </span>
         </div>
       )}

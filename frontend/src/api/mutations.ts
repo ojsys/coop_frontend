@@ -451,6 +451,7 @@ export function useCreateResolution() {
 export interface UpdateCooperativeInput {
   id: number
   name?: string
+  registration_no?: string
   coop_type?: string
   country?: string
   state?: string
@@ -468,6 +469,16 @@ export interface UpdateCooperativeInput {
   contact_phone?: string
   contact_address?: string
   statement_footer?: string
+  // The public page (/c/<slug>).
+  public_page_enabled?: boolean
+  tagline?: string
+  about?: string
+  eligibility?: string
+  member_benefits?: string
+  founded_year?: number | null
+  website?: string
+  public_show_member_count?: boolean
+  public_show_products?: boolean
   join_code?: string
   join_link_enabled?: boolean
   /** Platform only: findable in the member signup search. */
