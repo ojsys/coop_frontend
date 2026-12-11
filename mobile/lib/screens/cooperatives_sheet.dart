@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../api.dart';
 import '../theme.dart';
+import 'find_cooperative_screen.dart';
 
 /// Every cooperative this account belongs to — tap one to switch to it — and
 /// asking to join another with the same account. The native counterpart of
@@ -423,6 +424,26 @@ class _JoinFormState extends State<_JoinForm> {
                           .toList(),
                     ),
             ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => FindCooperativeScreen(
+                  api: widget.api,
+                  memberOf: widget.exclude,
+                  onAskToJoin: (_, society) async {
+                    setState(() {
+                      _picked = society;
+                      _code.clear();
+                    });
+                    return true;
+                  },
+                ),
+              )),
+              icon: const Icon(Icons.travel_explore, size: 18),
+              label: const Text('Not sure? Browse cooperatives'),
+            ),
+          ),
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 10),
             child: Center(

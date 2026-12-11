@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../api.dart';
 import '../theme.dart';
+import 'find_cooperative_screen.dart';
 import 'legal_webview.dart';
 
 /// Joining a cooperative from the app, for someone with no account yet — the
@@ -12,8 +13,11 @@ import 'legal_webview.dart';
 /// and that password. Most members have a phone and no email, so phone comes
 /// first and email is optional.
 class JoinScreen extends StatefulWidget {
-  const JoinScreen({super.key, required this.api});
+  const JoinScreen({super.key, required this.api, this.society});
   final Api api;
+
+  /// Already chosen, from Find a cooperative.
+  final Society? society;
 
   @override
   State<JoinScreen> createState() => _JoinScreenState();
@@ -33,7 +37,7 @@ class _JoinScreenState extends State<JoinScreen> {
   bool _searching = false;
   bool _showInvite = false;
   bool _openingInvite = false;
-  Society? _picked;
+  late Society? _picked = widget.society;
   bool _sending = false;
   String? _error;
   String? _sentTo;
@@ -246,7 +250,7 @@ class _JoinScreenState extends State<JoinScreen> {
   List<Widget> _finder() => [
         TextField(
           controller: _search,
-          autofocus: true,
+          autofocus: widget.society == null,
           onChanged: _onSearch,
           textInputAction: TextInputAction.search,
           decoration: InputDecoration(
@@ -311,7 +315,29 @@ class _JoinScreenState extends State<JoinScreen> {
             child: Text('Type at least two letters of its name.',
                 style: TextStyle(color: AppColors.muted2, fontSize: 12)),
           ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 6),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: () {
+              FocusScope.of(context).unfocus();
+              Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => FindCooperativeScreen(
+                  api: widget.api,
+                  onAskToJoin: (_, society) async {
+                    setState(() {
+                      _picked = society;
+                      _error = null;
+                    });
+                    return true;
+                  },
+                ),
+              ));
+            },
+            icon: const Icon(Icons.travel_explore, size: 18),
+            label: const Text('Not sure? Browse cooperatives'),
+          ),
+        ),
         if (!_showInvite)
           Align(
             alignment: Alignment.centerLeft,

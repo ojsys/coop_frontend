@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/painting.dart' show Color;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -442,6 +443,41 @@ class Api {
         await _getList('/public/societies/?q=${Uri.encodeQueryComponent(q)}');
     return list.map((j) => Society.fromJson(j as Map<String, dynamic>)).toList();
   }
+
+  /// Find a cooperative: the societies that chose to be listed, ranked by
+  /// how many of their members pay in. [sort] is active | largest | newest |
+  /// name. Paged, 12 at a time.
+  Future<DirectoryResult> directory({
+    String query = '',
+    String state = '',
+    String type = '',
+    String sort = 'active',
+    int page = 1,
+  }) async {
+    final params = {
+      if (query.trim().isNotEmpty) 'q': query.trim(),
+      if (state.isNotEmpty) 'state': state,
+      if (type.isNotEmpty) 'type': type,
+      'sort': sort,
+      'page': '$page',
+    };
+    return DirectoryResult.fromJson(await _get(
+        Uri(path: '/public/directory/', queryParameters: params).toString()));
+  }
+
+  /// The top list: featured (paid) societies first, then the most active.
+  Future<List<DirectorySociety>> directoryTop() async {
+    final body = await _get('/public/directory/top/');
+    return (body['results'] as List<dynamic>)
+        .map((e) => DirectorySociety.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
+
+  /// A society's public page, as its officers wrote it. 404 when the society
+  /// is not found or its page is hidden.
+  Future<SocietyProfile> societyProfile(String slug) async =>
+      SocietyProfile.fromJson(
+          await _get('/public/societies/${Uri.encodeComponent(slug)}/'));
 
   /// The society behind an invite code or a pasted invite link
   /// (…/join/<code>). Throws a 404 [ApiException] for a dead link.
@@ -1455,6 +1491,200 @@ class Society {
             .where((v) => v != null && '$v'.isNotEmpty)
             .join(', '),
       );
+}
+
+/// A society's brand colour, falling back to the platform green.
+Color _hex(Object? v) {
+  final m = RegExp(r'^#?([0-9a-fA-F]{6})$').firstMatch('${v ?? ''}'.trim());
+  return m == null
+      ? const Color(0xFF0B4F3A)
+      : Color(0xFF000000 | int.parse(m.group(1)!, radix: 16));
+}
+
+String _place(Map<String, dynamic> j) => [j['lga'], j['state']]
+    .where((v) => v != null && '$v'.isNotEmpty)
+    .join(', ');
+
+/// A card in Find a cooperative.
+class DirectorySociety {
+  DirectorySociety({
+    required this.id,
+    required this.name,
+    required this.slug,
+    required this.place,
+    required this.logo,
+    required this.color,
+    required this.coopType,
+    required this.summary,
+    required this.verified,
+    required this.memberCount,
+    required this.activity,
+    this.featured = false,
+  });
+  final int id;
+  final String name;
+  final String slug;
+  final String place;
+  final String? logo;
+  final Color color;
+  final String coopType;
+  final String summary;
+  final bool verified;
+
+  /// In a paid featured placement right now.
+  final bool featured;
+
+  /// Null unless the society publishes it.
+  final int? memberCount;
+
+  /// "Very active", "Active" or empty.
+  final String activity;
+
+  Society get society => Society(id: id, name: name, place: place);
+
+  factory DirectorySociety.fromJson(Map<String, dynamic> j) => DirectorySociety(
+        id: j['id'] as int,
+        name: j['name'] as String,
+        slug: j['slug'] as String,
+        place: _place(j),
+        logo: j['logo'] as String?,
+        color: _hex(j['brand_color']),
+        coopType: (j['coop_type'] as String?) ?? '',
+        summary: (j['summary'] as String?) ?? '',
+        verified: j['verified'] == true,
+        memberCount: j['member_count'] as int?,
+        activity: (j['activity'] as String?) ?? '',
+        featured: j['featured'] == true,
+      );
+}
+
+class DirectoryResult {
+  DirectoryResult({
+    required this.count,
+    required this.pageSize,
+    required this.results,
+    required this.states,
+    required this.types,
+  });
+  final int count;
+  final int pageSize;
+  final List<DirectorySociety> results;
+  final List<String> states;
+  final List<String> types;
+
+  factory DirectoryResult.fromJson(Map<String, dynamic> j) {
+    final facets = (j['facets'] as Map<String, dynamic>?) ?? const {};
+    List<String> strings(Object? v) =>
+        (v as List<dynamic>? ?? const []).map((e) => '$e').toList();
+    return DirectoryResult(
+      count: j['count'] as int,
+      pageSize: j['page_size'] as int,
+      results: (j['results'] as List<dynamic>)
+          .map((e) => DirectorySociety.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      states: strings(facets['states']),
+      types: strings(facets['types']),
+    );
+  }
+}
+
+/// A society's public page.
+class SocietyProfile {
+  SocietyProfile({
+    required this.id,
+    required this.name,
+    required this.slug,
+    required this.place,
+    required this.logo,
+    required this.color,
+    required this.coopType,
+    required this.registrationNo,
+    required this.tagline,
+    required this.about,
+    required this.eligibility,
+    required this.memberBenefits,
+    required this.foundedYear,
+    required this.website,
+    required this.contactEmail,
+    required this.contactPhone,
+    required this.contactAddress,
+    required this.verified,
+    required this.memberCount,
+    required this.loanProducts,
+    required this.savingsProducts,
+  });
+  final int id;
+  final String name;
+  final String slug;
+  final String place;
+  final String? logo;
+  final Color color;
+  final String coopType;
+  final String registrationNo;
+  final String tagline;
+  final String about;
+  final String eligibility;
+  final String memberBenefits;
+  final int? foundedYear;
+  final String website;
+  final String contactEmail;
+  final String contactPhone;
+  final String contactAddress;
+  final bool verified;
+  final int? memberCount;
+
+  /// (name, "10% flat · up to 12 months")
+  final List<(String, String)> loanProducts;
+
+  /// (name, description)
+  final List<(String, String)> savingsProducts;
+
+  Society get society => Society(id: id, name: name, place: place);
+
+  factory SocietyProfile.fromJson(Map<String, dynamic> j) {
+    String s(String k) => (j[k] as String?) ?? '';
+    final products = j['products'] as Map<String, dynamic>?;
+    final loans = (products?['loans'] as List<dynamic>? ?? const [])
+        .cast<Map<String, dynamic>>()
+        .map((l) {
+      final rate = double.tryParse('${l['interest_rate']}') ?? 0;
+      final term = l['max_term_months'] as int? ?? 0;
+      final rateText = rate > 0
+          ? '${rate == rate.roundToDouble() ? rate.toInt() : rate}% flat'
+          : 'No interest';
+      return (
+        '${l['name']}',
+        '$rateText · up to $term month${term == 1 ? '' : 's'}'
+      );
+    }).toList();
+    final savings = (products?['savings'] as List<dynamic>? ?? const [])
+        .cast<Map<String, dynamic>>()
+        .map((p) => ('${p['name']}', '${p['description'] ?? ''}'))
+        .toList();
+    return SocietyProfile(
+      id: j['id'] as int,
+      name: s('name'),
+      slug: s('slug'),
+      place: _place(j),
+      logo: j['logo'] as String?,
+      color: _hex(j['brand_color']),
+      coopType: s('coop_type'),
+      registrationNo: s('registration_no'),
+      tagline: s('tagline'),
+      about: s('about'),
+      eligibility: s('eligibility'),
+      memberBenefits: s('member_benefits'),
+      foundedYear: j['founded_year'] as int?,
+      website: s('website'),
+      contactEmail: s('contact_email'),
+      contactPhone: s('contact_phone'),
+      contactAddress: s('contact_address'),
+      verified: j['verified'] == true,
+      memberCount: j['member_count'] as int?,
+      loanProducts: loans,
+      savingsProducts: savings,
+    );
+  }
 }
 
 class MyJoinRequest {

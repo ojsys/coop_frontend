@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../api.dart';
 import '../theme.dart';
+import 'find_cooperative_screen.dart';
 import 'join_screen.dart';
 import 'password_sheets.dart';
 
@@ -149,6 +150,30 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 child: const Text('New here? Join your cooperative',
                     style: TextStyle(fontWeight: FontWeight.w600)),
+              ),
+              const SizedBox(height: 4),
+              Center(
+                child: TextButton.icon(
+                  onPressed: _busy
+                      ? null
+                      : () => Navigator.of(context).push(MaterialPageRoute(
+                          builder: (_) => FindCooperativeScreen(
+                                api: widget.api,
+                                // On to the join form with the society chosen;
+                                // the directory stays behind it to come back to.
+                                onAskToJoin: (ctx, society) async {
+                                  await Navigator.of(ctx).push(
+                                      MaterialPageRoute(
+                                          builder: (_) => JoinScreen(
+                                              api: widget.api,
+                                              society: society)));
+                                  return false;
+                                },
+                              ))),
+                  style: TextButton.styleFrom(foregroundColor: AppColors.gold),
+                  icon: const Icon(Icons.travel_explore, size: 18),
+                  label: const Text('Find a cooperative near you'),
+                ),
               ),
               const Spacer(),
               const Text(
