@@ -978,6 +978,7 @@ function PublicPageModal({ coop, onClose }: { coop: Cooperative; onClose: () => 
     registration_no: coop.registration_no ?? '',
     public_show_member_count: coop.public_show_member_count ?? false,
     public_show_products: coop.public_show_products ?? true,
+    public_directory: coop.public_directory ?? true,
   })
   const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) =>
     setForm((f) => ({ ...f, [k]: v }))
@@ -1051,6 +1052,14 @@ function PublicPageModal({ coop, onClose }: { coop: Cooperative; onClose: () => 
               <input type="checkbox" checked={form.public_show_products}
                 onChange={(e) => set('public_show_products', e.target.checked)} className="mt-0.5 accent-green" />
               <span>List our savings and loan products (names, loan rates and terms)</span>
+            </label>
+            <label className="flex items-start gap-2.5 text-[13px] text-ink-soft">
+              <input type="checkbox" checked={form.public_directory}
+                onChange={(e) => set('public_directory', e.target.checked)} className="mt-0.5 accent-green" />
+              <span>
+                List us in <a href="/cooperatives" target="_blank" rel="noreferrer" className="text-green hover:underline">Find a cooperative</a>
+                <span className="block text-muted">Ranked by how many members pay in. Societies appear once they have 3 active members.</span>
+              </span>
             </label>
           </div>
           <p className="text-[12px] text-muted-2">

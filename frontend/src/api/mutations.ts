@@ -479,6 +479,8 @@ export interface UpdateCooperativeInput {
   website?: string
   public_show_member_count?: boolean
   public_show_products?: boolean
+  /** Listed in the Find a cooperative directory (/cooperatives). */
+  public_directory?: boolean
   join_code?: string
   join_link_enabled?: boolean
   /** Platform only: findable in the member signup search. */

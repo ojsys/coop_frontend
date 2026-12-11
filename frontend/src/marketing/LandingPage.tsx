@@ -307,6 +307,7 @@ export function LandingPage() {
           </div>
 
           <nav className="ml-auto hidden items-center gap-6 text-sm md:flex">
+            <Link to="/cooperatives" className="text-muted transition hover:text-ink">Find a cooperative</Link>
             <a href="#features" className="text-muted transition hover:text-ink">What it does</a>
             <a href="#how" className="text-muted transition hover:text-ink">How it works</a>
             {showApps && (

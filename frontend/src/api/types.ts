@@ -434,6 +434,8 @@ export interface Cooperative {
   website?: string
   public_show_member_count?: boolean
   public_show_products?: boolean
+  /** Listed in the Find a cooperative directory (/cooperatives). */
+  public_directory?: boolean
   created_at: string
 }
 

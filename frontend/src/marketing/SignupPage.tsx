@@ -60,7 +60,9 @@ export function SignupPage() {
   // page: the member form, with that society chosen.
   const societySlug = params.get('society') || undefined
   const [mode, setMode] = useState<Mode>(
-    code || societySlug ? 'member' : params.get('as') === 'refer' ? 'refer' : 'choose')
+    code || societySlug || params.get('as') === 'member'
+      ? 'member'
+      : params.get('as') === 'refer' ? 'refer' : 'choose')
   // A referrer's link (/signup?ref=CODE). Kept in the browser so the credit
   // survives a detour round the site before the society signs up.
   const ref = params.get('ref')
@@ -821,6 +823,12 @@ function MemberJoin({
                     ))}
                   </div>
                 )}
+                <p className="mt-2 text-[13px] text-muted">
+                  Not sure which to join?{' '}
+                  <Link to="/cooperatives" className="font-medium text-green hover:underline">
+                    Browse cooperatives
+                  </Link>
+                </p>
               </>
             )}
           </Field>

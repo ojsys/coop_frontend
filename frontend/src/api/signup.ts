@@ -108,6 +108,42 @@ export function usePublicSociety(slug: string | undefined) {
   })
 }
 
+/** A card in the Find a cooperative directory (/cooperatives). */
+export interface DirectorySociety extends PublicSociety {
+  logo: string | null
+  brand_color: string
+  coop_type: string
+  tagline: string
+  summary: string
+  founded_year: number | null
+  verified: boolean
+  /** Null unless the society publishes it. */
+  member_count: number | null
+  /** "Very active", "Active" or "" — from the share of members paying in. */
+  activity: string
+}
+
+export type DirectorySort = 'active' | 'largest' | 'newest' | 'name'
+
+export interface DirectoryPage {
+  count: number
+  page_size: number
+  results: DirectorySociety[]
+  facets: { states: string[]; types: string[] }
+}
+
+export function useDirectory(params: { q: string; state: string; type: string; sort: DirectorySort; page: number }) {
+  return useQuery({
+    queryKey: ['public-directory', params],
+    queryFn: async () => {
+      const { data } = await api.get<DirectoryPage>('/public/directory/', { params })
+      return data
+    },
+    placeholderData: (prev) => prev,
+    staleTime: 60_000,
+  })
+}
+
 /** The society behind an invite link (/join/<code>). 404 — an unknown code, a
  *  link the officers switched off or a society that isn't live — is not
  *  retried: it won't start resolving on the second attempt. */

@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { usePublicBranding } from '@/api/public'
 import { usePublicSociety, type PublicSocietyProfile } from '@/api/signup'
-import { PlatformMark } from '@/ui/PlatformMark'
+import { PublicFrame as Frame } from './PublicFrame'
+import { readableOn } from '@/lib/color'
 import { Icon } from '@/ui/Icon'
 import { num } from '@/lib/format'
 
@@ -46,7 +46,7 @@ export function SocietyPage() {
             public page. You can still search for it by name.
           </p>
           <Link
-            to="/signup"
+            to="/cooperatives"
             className="mt-6 inline-flex items-center gap-2 rounded-lg bg-green px-4 py-2.5 text-sm font-semibold text-paper hover:bg-green-hover"
           >
             <Icon name="search" size={18} />
@@ -83,44 +83,6 @@ export function SocietyPage() {
 
 function joinHref(society: PublicSocietyProfile) {
   return `/signup?society=${encodeURIComponent(society.slug)}`
-}
-
-function Frame({ children }: { children: React.ReactNode }) {
-  const { data: branding } = usePublicBranding()
-  const productName = branding?.name || 'CooperativeOS'
-  return (
-    <div className="flex min-h-screen flex-col bg-paper">
-      <header className="border-b border-line bg-paper">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3.5">
-          <Link to="/" className="flex items-center gap-2.5">
-            <PlatformMark size={30} />
-            <span className="font-display text-[15px] font-semibold text-ink">{productName}</span>
-          </Link>
-          <Link to="/login" className="text-sm font-medium text-green hover:underline">
-            Sign in
-          </Link>
-        </div>
-      </header>
-      <main className="flex-1">{children}</main>
-      <footer className="border-t border-line py-6 text-center text-[12px] text-muted-2">
-        This page is written by the cooperative. Run on{' '}
-        <Link to="/" className="hover:underline">{productName}</Link>.
-      </footer>
-    </div>
-  )
-}
-
-/** White or ink text, whichever reads on the society's colour. */
-function readableOn(hex: string): 'light' | 'dark' {
-  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
-  if (!m) return 'light'
-  const n = parseInt(m[1], 16)
-  const channel = (c: number) => {
-    const v = c / 255
-    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
-  }
-  const lum = 0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255)
-  return lum > 0.4 ? 'dark' : 'light'
 }
 
 function Hero({ society }: { society: PublicSocietyProfile }) {

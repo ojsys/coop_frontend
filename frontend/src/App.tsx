@@ -8,6 +8,7 @@ import { AccessCodePage } from './auth/AccessCodePage'
 import { LandingPage } from './marketing/LandingPage'
 import { LegalPage } from './marketing/LegalPage'
 import { SocietyPage } from './marketing/SocietyPage'
+import { DirectoryPage } from './marketing/DirectoryPage'
 import { SignupPage } from './marketing/SignupPage'
 import { AccountDeletePage, AccountDeleteConfirmPage } from './marketing/AccountDeletePage'
 import { ResetPasswordPage } from './auth/ResetPasswordPage'
@@ -82,6 +83,8 @@ export function App() {
           member reads before asking to join. Public, signed in or not. The
           server fills its link-preview tags (core.views_web). */}
       <Route path="/c/:slug" element={<SocietyPage />} />
+      {/* Find a cooperative: the listed societies, ranked by activity. */}
+      <Route path="/cooperatives" element={<DirectoryPage />} />
 
       <Route
         path="/console/*"
