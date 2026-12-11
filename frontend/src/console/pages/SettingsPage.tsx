@@ -958,6 +958,10 @@ function PublicPageCard({ coop, canManage }: { coop?: Cooperative; canManage: bo
         ) : (
           <p className="text-[13px] text-muted">Share the link on WhatsApp, flyers or your noticeboard.</p>
         )}
+        <Link to="/console/featured" className="inline-flex items-center gap-1 text-[13px] font-medium text-green hover:underline">
+          <Icon name="star" size={15} />
+          Get featured at the top of Find a cooperative
+        </Link>
       </div>
       {editing && <PublicPageModal coop={coop} onClose={() => setEditing(false)} />}
     </Card>

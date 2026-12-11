@@ -14,6 +14,7 @@ const NAV: NavItem[] = [
   { to: '/platform/referrals', label: 'Referrals', icon: 'redeem' },
   { to: '/platform/onboarding', label: 'Assisted onboarding', icon: 'conveyor_belt' },
   { to: '/platform/billing', label: 'Billing', icon: 'receipt_long' },
+  { to: '/platform/featured', label: 'Featured', icon: 'star' },
   { to: '/platform/white-label', label: 'White-label', icon: 'palette' },
   { to: '/platform/analytics', label: 'B2B Analytics', icon: 'insights' },
   // Top-level path, deliberately: site activity is its own page, not a tab of

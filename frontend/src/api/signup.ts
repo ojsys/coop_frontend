@@ -121,6 +121,8 @@ export interface DirectorySociety extends PublicSociety {
   member_count: number | null
   /** "Very active", "Active" or "" — from the share of members paying in. */
   activity: string
+  /** In a paid featured placement right now. */
+  featured: boolean
 }
 
 export type DirectorySort = 'active' | 'largest' | 'newest' | 'name'
@@ -130,6 +132,17 @@ export interface DirectoryPage {
   page_size: number
   results: DirectorySociety[]
   facets: { states: string[]; types: string[] }
+}
+
+/** The top list: featured (paid) first, then the most active. */
+export function useDirectoryTop(enabled = true) {
+  return useQuery({
+    queryKey: ['public-directory-top'],
+    queryFn: async () =>
+      (await api.get<{ results: DirectorySociety[] }>('/public/directory/top/')).data.results,
+    enabled,
+    staleTime: 60_000,
+  })
 }
 
 export function useDirectory(params: { q: string; state: string; type: string; sort: DirectorySort; page: number }) {

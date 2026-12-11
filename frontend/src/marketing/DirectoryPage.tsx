@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { useDirectory, type DirectorySociety, type DirectorySort } from '@/api/signup'
+import { useDirectory, useDirectoryTop, type DirectorySociety, type DirectorySort } from '@/api/signup'
 import { PublicFrame } from './PublicFrame'
 import { Icon } from '@/ui/Icon'
 import { Pagination } from '@/ui/Table'
@@ -57,6 +57,9 @@ export function DirectoryPage() {
 
   const { data, isLoading, isError, isFetching } = useDirectory({ q, state, type, sort, page })
   const filtered = Boolean(q || state || type)
+  // The top list leads the page until someone starts narrowing things down.
+  const showTop = !filtered && page === 1
+  const top = useDirectoryTop(showTop)
 
   return (
     <PublicFrame note="Each cooperative writes its own page.">
@@ -87,6 +90,28 @@ export function DirectoryPage() {
       </section>
 
       <div className="mx-auto max-w-5xl px-5 py-8">
+        {showTop && (top.data?.length ?? 0) > 0 && (
+          <section className="mb-10">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 className="font-display text-xl font-semibold text-ink">Top cooperatives</h2>
+                <p className="text-[13px] text-muted">
+                  The most active cooperatives right now
+                  {top.data!.some((s) => s.featured) && ', with featured cooperatives first'}.
+                </p>
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {top.data!.map((s, i) => (
+                <SocietyCard key={s.id} society={s} rank={s.featured ? null : i + 1} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {showTop && (top.data?.length ?? 0) > 0 && (
+          <h2 className="mb-3 font-display text-xl font-semibold text-ink">All cooperatives</h2>
+        )}
         <div className="mb-5 flex flex-wrap items-center gap-2.5">
           <FilterSelect
             label="State"
@@ -142,8 +167,8 @@ export function DirectoryPage() {
           </p>
         ) : data && data.results.length > 0 ? (
           <div className={`grid gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3 ${isFetching ? 'opacity-60' : ''}`}>
-            {data.results.map((s, i) => (
-              <SocietyCard key={s.id} society={s} rank={sort === 'active' && !filtered ? (page - 1) * data.page_size + i + 1 : null} />
+            {data.results.map((s) => (
+              <SocietyCard key={s.id} society={s} rank={null} />
             ))}
           </div>
         ) : (
@@ -179,7 +204,9 @@ export function DirectoryPage() {
             <div className="font-display text-[15px] font-semibold text-ink">Run a cooperative?</div>
             <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">
               Keep your books, members, savings and loans in one place — and
-              get your own page here for new members to find you.
+              get your own page here for new members to find you. Already on
+              the platform? Officers can get featured at the top of this page
+              from the console.
             </p>
             <Link to="/signup" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-green hover:underline">
               Get started <Icon name="arrow_forward" size={16} />
@@ -231,16 +258,21 @@ function SocietyCard({ society, rank }: { society: DirectorySociety; rank: numbe
     <article className="flex flex-col overflow-hidden rounded-card border border-line bg-card shadow-soft transition hover:-translate-y-0.5 hover:shadow-md">
       <Link to={`/c/${society.slug}`} className="flex flex-1 flex-col">
         <div className="relative h-16" style={{ background: color }}>
-          {rank != null && rank <= 3 && (
+          {society.featured ? (
+            <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-gold px-2 py-0.5 text-[11px] font-semibold text-ink shadow-soft">
+              <Icon name="star" size={13} fill />
+              Featured
+            </span>
+          ) : rank != null ? (
             <span
               className={`absolute right-3 top-3 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                 light ? 'bg-paper/15 text-paper' : 'bg-ink/10 text-ink'
               }`}
             >
               <Icon name="trending_up" size={13} />
-              Top {rank}
+              #{rank}
             </span>
-          )}
+          ) : null}
           <div className="absolute -bottom-6 left-4 flex size-12 items-center justify-center overflow-hidden rounded-xl border border-line bg-paper shadow-soft">
             {society.logo ? (
               <img src={society.logo} alt="" className="size-full object-contain p-1" />

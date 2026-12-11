@@ -5,6 +5,7 @@ import { CooperativesPage } from './pages/CooperativesPage'
 import { CooperativeDetailPage } from './pages/CooperativeDetailPage'
 import { ProvisionPage } from './pages/ProvisionPage'
 import { BillingPage } from './pages/BillingPage'
+import { FeaturedPage } from './pages/FeaturedPage'
 import { WhiteLabelPage } from './pages/WhiteLabelPage'
 import { OnboardingPage } from './pages/OnboardingPage'
 import { AnalyticsPage } from './pages/AnalyticsPage'
@@ -32,6 +33,7 @@ export function PlatformRoutes() {
         <Route path="legal" element={<LegalPagesPage />} />
         <Route path="onboarding" element={<OnboardingPage />} />
         <Route path="billing" element={<BillingPage />} />
+        <Route path="featured" element={<FeaturedPage />} />
         <Route path="white-label" element={<WhiteLabelPage />} />
         <Route path="analytics" element={<AnalyticsPage />} />
         <Route path="health" element={<HealthPage />} />

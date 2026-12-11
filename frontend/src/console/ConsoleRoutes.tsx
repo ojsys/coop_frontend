@@ -1,6 +1,7 @@
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { ConsoleShell } from './ConsoleShell'
 import { DashboardPage } from './pages/DashboardPage'
+import { FeaturedPage } from './pages/FeaturedPage'
 import { MembersPage } from './pages/MembersPage'
 import { MemberDetailPage } from './pages/MemberDetailPage'
 import { JoinRequestsPage } from './pages/JoinRequestsPage'
@@ -58,6 +59,7 @@ export function ConsoleRoutes() {
         <Route path="dividends" element={<DividendsPage />} />
         <Route path="announcements" element={<AnnouncementsPage />} />
         <Route path="email" element={<EmailPage />} />
+        <Route path="featured" element={<FeaturedPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="verification" element={<VerificationPage />} />
         <Route path="guide" element={<GuidePage />} />
