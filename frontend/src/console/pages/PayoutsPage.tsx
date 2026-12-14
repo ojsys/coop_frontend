@@ -157,6 +157,7 @@ const STATUS_TONE: Record<Payout['status'], Tone> = {
   success: 'green',
   pending: 'gold',
   queued: 'gold',
+  held: 'danger',
   failed: 'danger',
   reversed: 'danger',
 }

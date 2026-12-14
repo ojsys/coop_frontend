@@ -11,6 +11,7 @@ import { LoansPage } from './pages/LoansPage'
 import { LoanDetailPage } from './pages/LoanDetailPage'
 import { SavingsGoalsPage } from './pages/SavingsGoalsPage'
 import { DividendsPage } from './pages/DividendsPage'
+import { ChecksPage } from './pages/ChecksPage'
 
 export function MemberRoutes() {
   return (
@@ -26,6 +27,7 @@ export function MemberRoutes() {
         <Route path="loans/:id" element={<LoanDetailPage />} />
         <Route path="savings-goals" element={<SavingsGoalsPage />} />
         <Route path="dividends" element={<DividendsPage />} />
+        <Route path="checks" element={<ChecksPage />} />
         <Route path="profile" element={<ProfilePage />} />
       </Routes>
     </MemberShell>

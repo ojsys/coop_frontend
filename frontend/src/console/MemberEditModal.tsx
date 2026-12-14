@@ -63,7 +63,7 @@ function MemberEditForm({ member, onClose }: { member: Member; onClose: () => vo
     e.preventDefault()
     setError(null)
     try {
-      await update.mutateAsync({
+      const saved = await update.mutateAsync({
         id: member.id,
         full_name: form.full_name,
         phone: form.phone,
@@ -80,7 +80,15 @@ function MemberEditForm({ member, onClose }: { member: Member; onClose: () => vo
         bank_code: form.bank_code,
         bank_account_no: form.bank_account_no,
       })
-      toast('Member updated')
+      const bankChanged = form.bank_account_no !== (member.bank_account_no ?? '')
+        || form.bank_code !== (member.bank_code ?? '')
+      // Replacing an account takes a second officer; say so rather than
+      // "updated", which would read as if the new account were already live.
+      if (bankChanged && saved.pending_bank_change) {
+        toast('Saved. The new bank account goes to Approvals: another officer must approve it.')
+      } else {
+        toast('Member updated')
+      }
       onClose()
     } catch (err) {
       setError(apiErrorMessage(err, 'Could not update member'))
@@ -176,6 +184,16 @@ function MemberEditForm({ member, onClose }: { member: Member; onClose: () => vo
               />
               <Field label="Account no."><input value={form.bank_account_no} onChange={(e) => set('bank_account_no', e.target.value)} className="input" /></Field>
             </div>
+            {member.pending_bank_change ? (
+              <p className="rounded-lg bg-gold-50 px-3 py-2 text-[12px] text-ink-soft">
+                Waiting for approval: {member.pending_bank_change.bank_name} {member.pending_bank_change.bank_account_no}.
+                Another officer approves it under Approvals.
+              </p>
+            ) : member.bank_account_no ? (
+              <p className="text-[12px] text-muted">
+                Changing an account on file needs a second officer's approval, and the member is told.
+              </p>
+            ) : null}
           </div>
         </details>
 

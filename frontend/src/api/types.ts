@@ -126,6 +126,18 @@ export interface Member {
    *  picks the bank from the catalogue; a payout cannot be created without it. */
   bank_code: string
   bank_account_no: string
+  /** An officer's replacement of the account above, waiting for a second
+   *  officer to approve it. Null when there is none. */
+  pending_bank_change?: {
+    id: number
+    bank_name: string
+    bank_code: string
+    bank_account_no: string
+    requested_at: string
+  } | null
+  /** When the account last changed. Payouts to a freshly changed account are
+   *  held for review for a short while. */
+  bank_changed_at?: string | null
   document_count: number
   /** The verified badge — only an officer gives it. */
   is_verified: boolean
@@ -165,6 +177,7 @@ export interface ApprovalRequest {
     | 'dividend.post'
     | 'coop.bank_update'
     | 'savings.withdraw'
+    | 'member.bank_update'
   action_display: string
   object_id: number
   summary: string
@@ -1502,7 +1515,9 @@ export interface Payout {
   object_id: number | null
   amount: string
   currency: string
-  status: 'queued' | 'pending' | 'success' | 'failed' | 'reversed'
+  /** `held`: stopped by the fraud checks before anything was sent, until the
+   *  platform team releases or blocks it. */
+  status: 'queued' | 'held' | 'pending' | 'success' | 'failed' | 'reversed'
   status_display: string
   /** Amount, bank and account as one line. */
   summary: string

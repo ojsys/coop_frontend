@@ -90,8 +90,12 @@ export function LoansPage() {
         status: string
         auto_disbursement_error?: string | null
         wallet_shortfall?: WalletShortfall | null
+        sent_to_approvals?: boolean
+        detail?: string
       }
-      if (r.wallet_shortfall) setShortfall(r.wallet_shortfall)
+      // Large loans need a second officer: the server queues them instead.
+      if (r.sent_to_approvals) toast(r.detail ?? 'Sent to Approvals for a second officer')
+      else if (r.wallet_shortfall) setShortfall(r.wallet_shortfall)
       else if (r.auto_disbursement_error) toast(r.auto_disbursement_error, 'error')
       else toast(r.status === 'disbursed' ? "Loan approved and paid to the member's bank" : 'Loan approved')
     } catch (err) {

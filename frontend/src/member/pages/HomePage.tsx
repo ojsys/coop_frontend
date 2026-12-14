@@ -7,6 +7,7 @@ import { Avatar } from '@/ui/Avatar'
 import { Modal } from '@/ui/Modal'
 import { CooperativesModal } from '@/auth/CooperativesModal'
 import { naira, shortDate, lineAmount, signedNaira } from '@/lib/format'
+import { useWitnessChecks } from '@/api/risk'
 
 export function HomePage() {
   const { user, activeMembership } = useAuth()
@@ -22,6 +23,9 @@ export function HomePage() {
   const isMember = activeMembership?.kind !== 'non_member'
   const openVotes = isMember ? resolutions.filter((r) => r.status === 'open').length : 0
   const recent = statement?.lines?.slice(0, 4) ?? []
+  // Large payments this member was picked to look over, still open.
+  const { data: checks = [] } = useWitnessChecks()
+  const openChecks = checks.filter((c) => c.window_open && !c.objected_at).length
 
   return (
     <div>
@@ -113,6 +117,19 @@ export function HomePage() {
           {isMember && <FinanceCard to="/app/dividends" icon="savings" label="Dividends" />}
         </div>
       </div>
+
+      {openChecks > 0 && (
+        <Link to="/app/checks" className="mx-5 mt-4 flex items-center gap-3 rounded-xl border border-green-50 bg-green-50 px-4 py-3">
+          <Icon name="fact_check" size={22} className="text-green" />
+          <div className="flex-1">
+            <div className="text-sm font-semibold text-ink">
+              Please look over {openChecks === 1 ? 'a large payment' : `${openChecks} large payments`}
+            </div>
+            <div className="text-xs text-muted">You were picked at random. Tap if anything looks wrong.</div>
+          </div>
+          <Icon name="chevron_right" size={20} className="text-green" />
+        </Link>
+      )}
 
       {openVotes > 0 && (
         <Link to="/app/vote" className="mx-5 mt-4 flex items-center gap-3 rounded-xl border border-gold-50 bg-gold-50 px-4 py-3">

@@ -17,6 +17,7 @@ import { VerificationQueuePage } from './pages/VerificationQueuePage'
 import { EmailPage } from './pages/EmailPage'
 import { ReferralsPage } from './pages/ReferralsPage'
 import { LegalPagesPage } from './pages/LegalPagesPage'
+import { RiskPage } from './pages/RiskPage'
 
 export function PlatformRoutes() {
   return (
@@ -28,6 +29,7 @@ export function PlatformRoutes() {
         <Route path="users" element={<UsersPage />} />
         <Route path="provision" element={<ProvisionPage />} />
         <Route path="verification" element={<VerificationQueuePage />} />
+        <Route path="risk" element={<RiskPage />} />
         <Route path="email" element={<EmailPage />} />
         <Route path="referrals" element={<ReferralsPage />} />
         <Route path="legal" element={<LegalPagesPage />} />
