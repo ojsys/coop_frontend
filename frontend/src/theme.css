@@ -140,3 +140,33 @@ body {
   scrollbar-width: thin;
   scrollbar-color: var(--color-line-deep) transparent;
 }
+
+/* Phones and tablets hide scrollbars until you touch them, so a long form gave
+   no sign there was more below. Give touch screens a visible bar. Chromium
+   (Android) only honours the ::-webkit-scrollbar rules when scrollbar-width is
+   left at auto; Firefox uses scrollbar-color. iOS Safari draws its own and
+   ignores both, which is one reason the back-to-top button exists. */
+@media (hover: none) and (pointer: coarse) {
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-muted-2) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-muted-2);
+    border-radius: 9999px;
+  }
+}
+
+/* A dialog fits the screen. dvh follows the phone's address bar as it shows
+   and hides; vh is the fallback for browsers without it. */
+.modal-panel {
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+}

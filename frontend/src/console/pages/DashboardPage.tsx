@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { useDashboard, useLoans, useWallet } from '@/api/hooks'
+import { ExportReportModal } from '@/console/ExportReportModal'
 import { WalletShortBanner } from '@/console/FundWalletPrompt'
 import { VerificationBanner } from '@/console/VerificationBanner'
 import { RenewPanel } from '@/console/RenewSubscription'
@@ -14,6 +16,31 @@ import { Spinner } from '@/ui/Spinner'
 import { ErrorState } from '@/ui/EmptyState'
 import { naira, num } from '@/lib/format'
 
+/** The last twelve months, newest first, as `YYYY-MM`. */
+function recentMonths(count = 12) {
+  const now = new Date()
+  return Array.from({ length: count }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1)
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+  })
+}
+
+/** A `YYYY-MM` month as the export's start/end dates, ending today at most. */
+function monthPeriod(period: string) {
+  const [y, m] = period.split('-').map(Number)
+  const today = new Date()
+  const last = new Date(y, m, 0)
+  const end = last > today ? today : last
+  const iso = (d: Date) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  return { start: iso(new Date(y, m - 1, 1)), end: iso(end) }
+}
+
+function monthYearLabel(period: string) {
+  const [y, m] = period.split('-').map(Number)
+  return new Date(y, (m || 1) - 1, 1).toLocaleDateString('en-NG', { month: 'long', year: 'numeric' })
+}
+
 function monthLabel(period: string) {
   const [y, m] = period.split('-').map(Number)
   return new Date(y, (m || 1) - 1, 1).toLocaleDateString('en-NG', { month: 'short' })
@@ -21,7 +48,14 @@ function monthLabel(period: string) {
 
 export function DashboardPage() {
   const { user, activeMembership } = useAuth()
-  const { data, isLoading, isError } = useDashboard()
+  // The month the figures are for. The trend chart always shows the last six
+  // months; the tiles follow this.
+  const months = recentMonths()
+  const [period, setPeriod] = useState(months[0])
+  const [year, month] = period.split('-').map(Number)
+  const { data, isLoading, isError } = useDashboard({ year, month })
+  const [exporting, setExporting] = useState(false)
+  const isCurrentMonth = period === months[0]
   // Approved loans waiting on an empty wallet are the one thing here that
   // stops a member being paid, so it is said on arrival, not only on Loans.
   const { data: loans = [] } = useLoans()
@@ -46,18 +80,35 @@ export function DashboardPage() {
         subtitle={<span>Welcome back, {firstName}</span>}
         actions={
           <>
-            <Button variant="secondary" icon="calendar_month" size="sm">
-              {data ? monthLabel(data.period) : '—'}
-            </Button>
-            <Button variant="secondary" icon="download" size="sm">
-              Export report
-            </Button>
+            <label className="relative inline-flex items-center">
+              <span className="sr-only">Month shown</span>
+              <Icon name="calendar_month" size={18} className="pointer-events-none absolute left-2.5 text-ink-soft" />
+              <select
+                value={period}
+                onChange={(e) => setPeriod(e.target.value)}
+                className="h-8 cursor-pointer appearance-none rounded-md border border-line bg-card pl-8 pr-7 text-[13px] font-semibold text-ink-soft hover:bg-sand-deep"
+              >
+                {months.map((p) => (
+                  <option key={p} value={p}>{monthYearLabel(p)}</option>
+                ))}
+              </select>
+              <Icon name="expand_more" size={18} className="pointer-events-none absolute right-1.5 text-muted-2" />
+            </label>
+            {activeMembership?.is_officer && (
+              <Button variant="secondary" icon="download" size="sm" onClick={() => setExporting(true)}>
+                Export report
+              </Button>
+            )}
           </>
         }
       />
 
       <RenewPanel />
       <VerificationBanner />
+
+      {exporting && (
+        <ExportReportModal initial={monthPeriod(period)} onClose={() => setExporting(false)} />
+      )}
 
       {wallet.data && (
         <WalletShortBanner
@@ -78,7 +129,7 @@ export function DashboardPage() {
         <>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <StatTile
-              label="Contributions · this month"
+              label={`Contributions · ${isCurrentMonth ? 'this month' : monthYearLabel(period)}`}
               value={naira(data.contributions_this_period)}
               icon="payments"
               iconTone="green"

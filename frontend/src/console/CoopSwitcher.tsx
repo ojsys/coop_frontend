@@ -17,10 +17,12 @@ export function CoopSwitcher() {
     <div className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 rounded-md bg-[#093f2f] px-3 py-1.5 text-paper transition hover:bg-[#0a4636]"
+        aria-label="Switch cooperative"
+        className="flex shrink-0 items-center gap-2 rounded-md bg-[#093f2f] px-2 py-1.5 text-paper sm:px-3 transition hover:bg-[#0a4636]"
       >
         <Icon name="storefront" size={18} className="text-green-200" />
-        <span className="max-w-[180px] truncate text-[13px] font-medium">
+        {/* On a phone the header already names the society; the icon is enough. */}
+        <span className="hidden max-w-[180px] truncate text-[13px] font-medium sm:inline">
           {activeMembership?.cooperative_name ?? 'Select society'}
         </span>
         <Icon name="expand_more" size={18} className="text-green-200" />
@@ -28,7 +30,7 @@ export function CoopSwitcher() {
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute left-0 top-10 z-20 w-72 rounded-lg border border-line bg-card p-1.5 text-ink shadow-float">
+          <div className="absolute right-0 top-10 z-20 w-[min(18rem,calc(100vw-2rem))] rounded-lg sm:left-0 sm:right-auto border border-line bg-card p-1.5 text-ink shadow-float">
             {memberships.map((m) => (
               <button
                 key={m.cooperative_id}

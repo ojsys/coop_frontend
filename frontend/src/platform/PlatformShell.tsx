@@ -30,7 +30,7 @@ const NAV: NavItem[] = [
 
 function MrrChip({ mrr }: { mrr?: string }) {
   return (
-    <div className="rounded-md bg-[#093f2f] px-3 py-1.5 text-right">
+    <div className="hidden rounded-md bg-[#093f2f] px-3 py-1.5 text-right sm:block">
       <div className="text-[10px] uppercase tracking-wide text-green-200">Platform MRR</div>
       <div className="font-mono text-[13px] font-semibold text-paper">
         {naira(mrr ?? 0, { compact: true })}
