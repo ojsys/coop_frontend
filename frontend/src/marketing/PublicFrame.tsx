@@ -9,12 +9,14 @@ export function PublicFrame({ children, note }: { children: React.ReactNode; not
   return (
     <div className="flex min-h-screen flex-col bg-paper">
       <header className="border-b border-line bg-paper">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3.5">
-          <Link to="/" className="flex items-center gap-2.5">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
+          <Link to="/" className="flex min-w-0 items-center gap-2.5" aria-label={productName}>
             <PlatformMark size={30} />
-            <span className="font-display text-[15px] font-semibold text-ink">{productName}</span>
+            {/* The narrowest phones keep the mark alone, so the links stay on
+                one line each. */}
+            <span className="hidden truncate whitespace-nowrap font-display text-[15px] font-semibold text-ink min-[400px]:inline">{productName}</span>
           </Link>
-          <nav className="flex items-center gap-5 text-sm">
+          <nav className="flex shrink-0 items-center gap-4 whitespace-nowrap text-sm sm:gap-5">
             <Link to="/cooperatives" className="font-medium text-ink-soft hover:text-ink">
               Find a cooperative
             </Link>

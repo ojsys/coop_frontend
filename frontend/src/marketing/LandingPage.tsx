@@ -115,14 +115,74 @@ const PRINCIPLE_POINTS = [
  * us, and our line into it is one-way and dashed.
  */
 function MoneyFlowDiagram() {
-  const box = 'rgba(255,255,255,.10)'
-  const stroke = 'rgba(255,255,255,.28)'
+  return (
+    <>
+      <MoneyFlowWide />
+      <MoneyFlowTall />
+    </>
+  )
+}
+
+const FLOW_LABEL =
+  "A member pays through a licensed payment provider, which settles directly into the cooperative's own bank account. CooperativeOS records the movement; collections never pass through it."
+const FLOW_BOX = 'rgba(255,255,255,.10)'
+const FLOW_STROKE = 'rgba(255,255,255,.28)'
+
+/** Phones: the wide diagram shrinks its labels to a few pixels, so the same
+ *  path is drawn top to bottom instead. */
+function MoneyFlowTall() {
+  const nodes = [
+    { y: 8, label: 'Member', sub: 'pays dues' },
+    { y: 116, label: 'Licensed PSP', sub: 'regulated rails' },
+    { y: 224, label: 'Your cooperative', sub: 'own bank account' },
+  ]
+  return (
+    <svg viewBox="0 0 320 430" className="mx-auto h-auto w-full max-w-[340px] sm:hidden" role="img" aria-label={FLOW_LABEL}>
+      {nodes.map((n) => (
+        <g key={n.label}>
+          <rect x="50" y={n.y} width="200" height="72" rx="14" fill={FLOW_BOX} stroke={FLOW_STROKE} />
+          <text x="150" y={n.y + 32} textAnchor="middle" fill="#fffdf9" fontSize="17" fontWeight="600">
+            {n.label}
+          </text>
+          <text x="150" y={n.y + 54} textAnchor="middle" fill="rgba(255,255,255,.65)" fontSize="13">
+            {n.sub}
+          </text>
+        </g>
+      ))}
+
+      {/* Money path — solid, straight down, never via us. */}
+      {[80, 188].map((y) => (
+        <g key={y}>
+          <line x1="150" y1={y + 4} x2="150" y2={y + 26} stroke="#d99e2b" strokeWidth="2.5" />
+          <polygon points={`150,${y + 34} 145,${y + 24} 155,${y + 24}`} fill="#d99e2b" />
+        </g>
+      ))}
+
+      {/* Us: off the money path, reading from the provider on a dashed line. */}
+      <rect x="50" y="350" width="200" height="64" rx="14" fill="none" stroke={FLOW_STROKE} strokeDasharray="5 4" />
+      <text x="150" y="378" textAnchor="middle" fill="#fffdf9" fontSize="15" fontWeight="600">
+        CooperativeOS
+      </text>
+      <text x="150" y="399" textAnchor="middle" fill="rgba(255,255,255,.65)" fontSize="12.5">
+        records &amp; reconciles
+      </text>
+      <path d="M 252 152 H 296 V 382 H 252" fill="none" stroke={FLOW_STROKE} strokeWidth="1.5" strokeDasharray="5 4" />
+      <text x="290" y="330" textAnchor="end" fill="rgba(255,255,255,.55)" fontSize="11.5">
+        reads only
+      </text>
+    </svg>
+  )
+}
+
+function MoneyFlowWide() {
+  const box = FLOW_BOX
+  const stroke = FLOW_STROKE
   return (
     <svg
       viewBox="0 0 660 250"
-      className="h-auto w-full"
+      className="hidden h-auto w-full sm:block"
       role="img"
-      aria-label="A member pays through a licensed payment provider, which settles directly into the cooperative's own bank account. CooperativeOS records the movement; collections never pass through it."
+      aria-label={FLOW_LABEL}
     >
       {[
         { x: 8, label: 'Member', sub: 'pays dues', icon: '👤' },
@@ -239,6 +299,8 @@ export function LandingPage() {
   // Annual first, as the audit recommends: it is the standard offer, and
   // monthly stays available at a higher effective cost.
   const [cycle, setCycle] = useState<'annual' | 'monthly'>('annual')
+  // Phones: the header's links live behind a menu button.
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const productName = branding?.name || 'CooperativeOS'
   const supportEmail = branding?.support_email || ''
@@ -296,12 +358,14 @@ export function LandingPage() {
     <div className="min-h-screen bg-paper text-ink-soft">
       {/* ── Header ───────────────────────────────────────────────── */}
       <header className="sticky top-0 z-20 border-b border-line/70 bg-paper/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-5 py-3.5">
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3.5 sm:px-5">
           <div className="flex items-center gap-2.5">
             <div className="flex size-9 items-center justify-center overflow-hidden rounded-lg bg-gold">
               {mark}
             </div>
-            <span className="font-display text-[15px] font-semibold text-ink">
+            {/* The narrowest phones keep the mark alone, so the header's
+                buttons fit on one line. */}
+            <span className="hidden whitespace-nowrap font-display text-[15px] font-semibold text-ink min-[360px]:inline">
               {productName}
             </span>
           </div>
@@ -325,9 +389,10 @@ export function LandingPage() {
             {user ? (
               <Link
                 to={`/${landingSurface(user)}`}
-                className="inline-flex items-center gap-1.5 rounded-md bg-green px-4 py-2 text-sm font-semibold text-paper transition hover:bg-green-hover"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-green px-4 py-2 text-sm font-semibold text-paper transition hover:bg-green-hover"
               >
-                Go to my dashboard
+                <span className="sm:hidden">Dashboard</span>
+                <span className="hidden sm:inline">Go to my dashboard</span>
                 <Icon name="arrow_forward" size={17} />
               </Link>
             ) : (
@@ -340,14 +405,44 @@ export function LandingPage() {
                 </Link>
                 <Link
                   to="/signup"
-                  className="rounded-md bg-green px-4 py-2 text-sm font-semibold text-paper transition hover:bg-green-hover"
+                  className="whitespace-nowrap rounded-md bg-green px-4 py-2 text-sm font-semibold text-paper transition hover:bg-green-hover"
                 >
                   Get started
                 </Link>
               </>
             )}
+            <button
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              className="flex size-9 items-center justify-center rounded-md text-ink-soft transition hover:bg-sand md:hidden"
+            >
+              <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
+            </button>
           </div>
         </div>
+
+        {/* Phones: the same links as the desktop nav, plus Sign in, which the
+            header has no room for. A tap on any of them closes the menu. */}
+        {menuOpen && (
+          <nav
+            className="border-t border-line/70 px-5 py-2 md:hidden"
+            onClick={() => setMenuOpen(false)}
+          >
+            <Link to="/cooperatives" className="block py-2.5 text-[15px] text-ink-soft">Find a cooperative</Link>
+            <a href="#features" className="block py-2.5 text-[15px] text-ink-soft">What it does</a>
+            <a href="#how" className="block py-2.5 text-[15px] text-ink-soft">How it works</a>
+            {showApps && <a href="#apps" className="block py-2.5 text-[15px] text-ink-soft">Mobile app</a>}
+            <a href="#pricing" className="block py-2.5 text-[15px] text-ink-soft">Pricing</a>
+            {showReferral && <a href="#refer" className="block py-2.5 text-[15px] text-ink-soft">Refer &amp; earn</a>}
+            {!user && (
+              <Link to="/login" className="mt-1 block border-t border-line/70 py-3 text-[15px] font-semibold text-green">
+                Sign in
+              </Link>
+            )}
+          </nav>
+        )}
       </header>
 
       {/* ── Hero ─────────────────────────────────────────────────── */}
