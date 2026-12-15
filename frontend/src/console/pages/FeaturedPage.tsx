@@ -177,7 +177,7 @@ export function FeaturedPage() {
               {data.packages.length === 0 ? (
                 <p className="py-2 text-sm text-muted">No packages are on sale at the moment.</p>
               ) : (
-                <div className="grid gap-3 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   {data.packages.map((p, i) => (
                     <div
                       key={p.id}

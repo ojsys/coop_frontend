@@ -127,7 +127,7 @@ export function DashboardPage() {
 
       {data && (
         <>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-2 xl:grid-cols-4">
             <StatTile
               label={`Contributions · ${isCurrentMonth ? 'this month' : monthYearLabel(period)}`}
               value={naira(data.contributions_this_period)}
@@ -156,7 +156,7 @@ export function DashboardPage() {
             />
           </div>
 
-          <div className="mt-4 grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1.6fr_1fr]">
             <Card>
               <CardHeader
                 title="Contributions trend"

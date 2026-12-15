@@ -111,7 +111,7 @@ export function LoansPage() {
         actions={<Button size="sm" icon="add" onClick={() => setApplyOpen(true)}>New loan</Button>}
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Link to="/console/wallet" className="block transition hover:opacity-90">
           <StatTile
             label="Wallet available to lend"
@@ -127,9 +127,9 @@ export function LoansPage() {
 
       <WalletShortBanner loans={loans} walletBalance={walletBalance} canManage={canManage} />
 
-      <div className="mb-4 flex gap-1 rounded-lg border border-line bg-card p-1">
+      <div className="mb-4 flex gap-1 overflow-x-auto rounded-lg border border-line bg-card p-1">
         {(['loans', 'awaiting', 'products'] as const).map((t) => (
-          <button key={t} onClick={() => setTab(t)} className={`rounded-md px-4 py-1.5 text-sm font-medium transition ${tab === t ? 'bg-green-50 text-green' : 'text-muted hover:bg-sand-deep'}`}>
+          <button key={t} onClick={() => setTab(t)} className={`shrink-0 whitespace-nowrap rounded-md px-4 py-1.5 text-sm font-medium transition ${tab === t ? 'bg-green-50 text-green' : 'text-muted hover:bg-sand-deep'}`}>
             {t === 'awaiting'
               ? `Awaiting payment${awaiting.length ? ` (${awaiting.length})` : ''}`
               : t === 'loans' ? 'Loans' : 'Products'}
@@ -205,9 +205,9 @@ export function LoansPage() {
             {loans.length === 0 && <Card><p className="py-6 text-center text-sm text-muted">No loans yet.</p></Card>}
             {loans.map((l) => (
               <Card key={l.id}>
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-2">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="font-display text-[15px] font-semibold text-ink">{l.member_name}</span>
                       {l.member_kind === 'non_member' && <Badge tone="blue">Non-member</Badge>}
                       <span className="font-mono text-xs text-muted-2">{l.member_no}</span>
@@ -224,7 +224,7 @@ export function LoansPage() {
                       {l.status === 'disbursed' && <NextDue loan={l} />}
                     </div>
                   </div>
-                  <div className="flex flex-col items-end gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5 sm:flex-col sm:items-end">
                     {canManage && l.status === 'pending' && (
                       <div className="flex gap-1.5">
                         <Button size="sm" icon="check" onClick={() => approve(l)}>Approve</Button>
@@ -362,9 +362,9 @@ function AwaitingPanel({
         const ready = f.detail.startsWith('Ready to pay')
         return (
           <Card key={f.loan_id}>
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
               <div className="min-w-0">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="font-display text-[15px] font-semibold text-ink">
                     {f.member}
                   </span>
@@ -561,7 +561,7 @@ function ClaimsPanel() {
     <>
       {transfers.length > 0 && (
         <Card padded={false} className="mb-4 border-gold-100">
-          <div className="flex items-center gap-2 border-b border-line px-5 py-3">
+          <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3 sm:px-5">
             <Icon name="hourglass_top" size={18} className="text-gold-deep" />
             <span className="text-sm font-semibold text-ink">Reported transfers to verify</span>
             <Badge tone="gold">{transfers.length}</Badge>
@@ -573,7 +573,7 @@ function ClaimsPanel() {
           </div>
           <div className="divide-y divide-line">
             {transfers.map((c) => (
-              <div key={c.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
+              <div key={c.id} className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-5">
                 <ClaimFacts claim={c} verb="reported" />
                 {canManage && (
                   <div className="flex gap-1.5">
@@ -589,7 +589,7 @@ function ClaimsPanel() {
 
       {online.length > 0 && (
         <Card padded={false} className="mb-4">
-          <div className="flex items-center gap-2 border-b border-line px-5 py-3">
+          <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3 sm:px-5">
             <Icon name="credit_card" size={18} className="text-muted" />
             <span className="text-sm font-semibold text-ink">Online payments not yet confirmed</span>
             <Badge tone="neutral">{online.length}</Badge>
@@ -597,7 +597,7 @@ function ClaimsPanel() {
           </div>
           <div className="divide-y divide-line">
             {online.map((c) => (
-              <div key={c.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
+              <div key={c.id} className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-5">
                 <ClaimFacts claim={c} verb="started" />
                 {canManage && (
                   <div className="flex gap-1.5">
@@ -616,8 +616,8 @@ function ClaimsPanel() {
 
 function ClaimFacts({ claim: c, verb }: { claim: RepaymentClaim; verb: string }) {
   return (
-    <div className="min-w-0 flex-1">
-      <div className="flex items-center gap-2">
+    <div className="min-w-0 flex-1 basis-52">
+      <div className="flex flex-wrap items-center gap-x-2">
         <span className="text-sm font-medium text-ink">{c.member_name}</span>
         <span className="font-mono text-xs text-muted-2">{c.member_no}</span>
       </div>
@@ -799,7 +799,7 @@ function DisburseModal({ loan, onClose, onPayToBank, onRecordCash, onRefreshDest
 
         <details className="rounded-xl border border-line">
           <summary className="cursor-pointer px-3 py-2 text-[13px] font-semibold text-ink">Repayment schedule ({loan.term_months} months)</summary>
-          <div className="max-h-44 overflow-y-auto border-t border-line">
+          <div className="max-h-44 overflow-auto border-t border-line">
             <table className="w-full text-sm">
               <thead className="sticky top-0 bg-sand text-left text-xs text-muted-2">
                 <tr><th className="px-3 py-1.5">#</th><th className="px-3 py-1.5">Due</th><th className="px-3 py-1.5 text-right">Amount</th></tr>
@@ -904,7 +904,7 @@ function ScheduleModal({ loan, onClose }: { loan: Loan; onClose: () => void }) {
   const rows = loan.instalments ?? []
   return (
     <Modal open onClose={onClose} title="Repayment schedule" subtitle={`${loan.member_name} · ${loan.product_name}`}>
-      <div className="overflow-hidden rounded-xl border border-line">
+      <div className="overflow-x-auto rounded-xl border border-line">
         <table className="w-full text-sm">
           <thead className="bg-sand text-left text-xs text-muted-2">
             <tr><th className="px-3 py-2">#</th><th className="px-3 py-2">Due</th><th className="px-3 py-2 text-right">Principal</th><th className="px-3 py-2 text-right">Interest</th><th className="px-3 py-2 text-right">Payment</th><th className="px-3 py-2 text-right">Paid</th><th className="px-3 py-2 text-right">Status</th></tr>
@@ -958,7 +958,7 @@ function ApplyModal({ open, onClose }: { open: boolean; onClose: () => void }) {
         <Field label="Loan product">
           <Select required value={form.product} onChange={(e) => set('product', e.target.value)} options={[{ value: '', label: products.length ? 'Select…' : 'Create a product first' }, ...products.map((p) => ({ value: String(p.id), label: `${p.name} · ${p.interest_rate}%` }))]} />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Principal (₦)"><input required type="number" min="0" value={form.principal} onChange={(e) => set('principal', e.target.value)} className="input" /></Field>
           <Field label="Term (months)"><input type="number" min="1" value={form.term_months} onChange={(e) => set('term_months', e.target.value)} className="input" /></Field>
         </div>
@@ -994,7 +994,7 @@ function RepayModal({ loan, onClose }: { loan: Loan; onClose: () => void }) {
   return (
     <Modal open onClose={onClose} title="Record repayment" subtitle={`${loan.member_name} · outstanding ${naira(loan.outstanding)}`}>
       <form onSubmit={submit} className="space-y-3.5">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Amount (₦)"><input required type="number" min="0" max={loan.outstanding} value={amount} onChange={(e) => setAmount(e.target.value)} className="input" /></Field>
           <Field label="Channel">
             <Select value={channel} onChange={(e) => setChannel(e.target.value)} options={[
@@ -1116,7 +1116,7 @@ function ProductsTab() {
                 Deducted when the loan is paid out. The member repays the full
                 amount borrowed and receives it less this fee. Set either or both.
               </p>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Field label="% of amount"><input type="number" min="0" max="99" step="0.1" value={form.application_fee_percent} onChange={(e) => set('application_fee_percent', e.target.value)} className="input" /></Field>
                 <Field label="Plus fixed (₦)"><input type="number" min="0" value={form.application_fee_flat} onChange={(e) => set('application_fee_flat', e.target.value)} className="input" /></Field>
               </div>

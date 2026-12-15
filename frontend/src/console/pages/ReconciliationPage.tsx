@@ -118,7 +118,7 @@ export function ReconciliationPage() {
       </Card>
 
       <QueryState isLoading={summary.isLoading} isError={summary.isError}>
-        <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <StatTile label="Settlements ingested" value={s?.ingested ?? 0} icon="download" iconTone="neutral" />
           <StatTile label="Auto-matched" value={s?.matched ?? 0} icon="check_circle" iconTone="green" />
           <StatTile label="Exceptions" value={s?.exceptions ?? 0} icon="error" iconTone="danger" />
@@ -128,7 +128,7 @@ export function ReconciliationPage() {
 
       <Card className="mb-4">
         <h3 className="mb-3 font-display text-[15px] font-semibold text-ink">What the statuses mean</h3>
-        <div className="grid gap-2.5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
           {STATUS_LEGEND.map((l) => (
             <div key={l.status} className="flex items-start gap-2.5">
               <Badge tone={l.tone} dot>{l.status}</Badge>

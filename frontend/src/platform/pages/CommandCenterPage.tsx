@@ -52,14 +52,14 @@ export function CommandCenterPage() {
       <QueryState isLoading={isLoading} isError={isError} minHeight={300}>
         {data && (
           <>
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-2 xl:grid-cols-4">
               <StatTile label="Cooperatives live" value={num(data.cooperatives_live)} icon="apartment" iconTone="green" foot={`${data.cooperatives_total} total`} />
               <StatTile label="Members on platform" value={num(data.members_total)} icon="groups" iconTone="gold" foot={`${num(data.active_members_total)} active`} />
               <StatTile label="Monthly recurring rev." value={naira(data.mrr, { compact: true })} icon="payments" iconTone="green" foot="active subscriptions" />
               <StatTile label="Platform reconciliation" value={`${data.reconciliation_accuracy}%`} icon="verified" iconTone="green" foot="across all tenants" />
             </div>
 
-            <div className="mt-4 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1.5fr_1fr]">
               <Card>
                 <CardHeader title="Platform contributions" subtitle="Collected across all tenants · last 6 months · ₦" />
                 <BarSeries
@@ -92,7 +92,7 @@ export function CommandCenterPage() {
               </Card>
             </div>
 
-            <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1fr]">
+            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1fr]">
               <Card>
                 <CardHeader title="Attention needed" subtitle={`${attention.length} item${attention.length === 1 ? '' : 's'}`} />
                 <div className="space-y-2.5">
@@ -127,7 +127,7 @@ export function CommandCenterPage() {
 
               <Card>
                 <CardHeader title="Platform snapshot" />
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <SnapshotTile label="Gross contributions (this month)" value={naira(data.gross_contributions, { compact: true })} />
                   <SnapshotTile label="Monthly recurring rev." value={naira(data.mrr, { compact: true })} />
                   <SnapshotTile label="Net revenue retention" value={`${analytics?.net_revenue_retention ?? 100}%`} />

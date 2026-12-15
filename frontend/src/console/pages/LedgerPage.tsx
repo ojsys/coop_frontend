@@ -92,7 +92,7 @@ export function LedgerPage() {
         }
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-3">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <StatTile label="Collected · confirmed" value={naira(periodCollected)} icon="payments" iconTone="green" />
         <StatTile
           label="Accounts"
@@ -113,7 +113,7 @@ export function LedgerPage() {
       </div>
 
       <Card padded={false}>
-        <div className="flex items-center gap-1 border-b border-line p-3">
+        <div className="flex items-center gap-1 overflow-x-auto border-b border-line p-3">
           <TabButton active={tab === 'ledger'} onClick={() => setTab('ledger')} label="Ledger" />
           <TabButton active={tab === 'contributions'} onClick={() => setTab('contributions')} label="Contributions" />
           <TabButton active={tab === 'transfers'} onClick={() => setTab('transfers')} label="Transfers" />
@@ -271,7 +271,7 @@ function TransferModal({ open, onClose }: { open: boolean; onClose: () => void }
             options={options(assetAccounts.length ? 'Select account…' : 'No asset accounts')}
           />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Amount (₦)">
             <input
               required
@@ -316,7 +316,7 @@ function TabButton({ active, onClick, label }: { active: boolean; onClick: () =>
   return (
     <button
       onClick={onClick}
-      className={`rounded-md px-3.5 py-1.5 text-sm font-medium transition ${
+      className={`shrink-0 whitespace-nowrap rounded-md px-3.5 py-1.5 text-sm font-medium transition ${
         active ? 'bg-green-50 text-green' : 'text-muted hover:bg-sand-deep'
       }`}
     >
@@ -477,7 +477,7 @@ function RecordModal({ open, onClose }: { open: boolean; onClose: () => void }) 
             ]}
           />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Amount (₦)">
             <input required inputMode="decimal" value={form.amount} onChange={(e) => set('amount', e.target.value)} className="input" placeholder="5000" />
           </Field>

@@ -80,7 +80,7 @@ function PlansTab() {
         <Button size="sm" icon="add" onClick={() => setEditing('new')}>New plan</Button>
       </div>
       <QueryState isLoading={isLoading} isError={isError}>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {plans.map((p) => (
             <Card key={p.id}>
               <div className="flex items-start justify-between">
@@ -157,7 +157,7 @@ function PlanModal({ plan, onClose }: { plan: Plan | 'new'; onClose: () => void 
   return (
     <Modal open onClose={onClose} title={isNew ? 'New plan' : `Edit ${plan.name}`} subtitle="A member band and its prices">
       <form onSubmit={submit} className="space-y-3.5">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Name"><input required value={form.name} onChange={(e) => set('name', e.target.value)} className="input" /></Field>
           <Field label="Tier">
             <Select value={form.tier} onChange={(e) => set('tier', e.target.value)} options={[
@@ -165,13 +165,13 @@ function PlanModal({ plan, onClose }: { plan: Plan | 'new'; onClose: () => void 
             ]} />
           </Field>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Price (₦/mo)"><input required type="number" min="0" value={form.price_monthly} onChange={(e) => set('price_monthly', e.target.value)} className="input" /></Field>
           <Field label="Price (₦/yr)" hint="Blank = quoted per society">
             <input type="number" min="0" value={form.price_annual} onChange={(e) => set('price_annual', e.target.value)} className="input" />
           </Field>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Min active members"><input type="number" min="0" value={form.min_members} onChange={(e) => set('min_members', e.target.value)} className="input" /></Field>
           <Field label="Max active members" hint="0 = no upper limit"><input type="number" min="0" value={form.max_members} onChange={(e) => set('max_members', e.target.value)} className="input" /></Field>
         </div>
@@ -246,7 +246,7 @@ function BrandingTab() {
     <Card className="max-w-2xl">
       <CardHeader title="Platform profile" subtitle="Your brand & defaults applied across the platform" />
       <form onSubmit={submit} className="space-y-3.5">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Platform name"><input value={f.name ?? ''} onChange={(e) => set('name', e.target.value)} className="input" /></Field>
           <Field label="Brand colour"><input type="color" value={f.brand_color ?? '#0b4f3a'} onChange={(e) => set('brand_color', e.target.value)} className="input h-[38px] p-1" /></Field>
         </div>
@@ -271,11 +271,11 @@ function BrandingTab() {
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Support email"><input type="email" value={f.support_email ?? ''} onChange={(e) => set('support_email', e.target.value)} className="input" /></Field>
           <Field label="Support phone"><input value={f.support_phone ?? ''} onChange={(e) => set('support_phone', e.target.value)} className="input" placeholder="0803 000 0000" /></Field>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Default currency"><input value={f.default_currency ?? ''} maxLength={3} onChange={(e) => set('default_currency', e.target.value)} className="input" /></Field>
           <Field label="Default timezone"><input value={f.default_timezone ?? ''} onChange={(e) => set('default_timezone', e.target.value)} className="input" /></Field>
           <Field
@@ -309,7 +309,7 @@ function TemplatesTab() {
         <Button size="sm" icon="add" onClick={() => setEditing('new')}>New template</Button>
       </div>
       <QueryState isLoading={isLoading} isError={isError}>
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {templates.map((t) => (
             <Card key={t.id}>
               <div className="flex items-start justify-between">
@@ -372,11 +372,11 @@ function TemplateModal({ template, onClose }: { template: NotificationTemplate |
   return (
     <Modal open onClose={onClose} width={620} title={isNew ? 'New template' : template.name} subtitle="Use {{placeholders}} like {{coop_name}}, {{amount}}">
       <form onSubmit={submit} className="space-y-3.5">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Name"><input required value={form.name} onChange={(e) => set('name', e.target.value)} className="input" /></Field>
           <Field label="Key"><input required value={form.key} onChange={(e) => set('key', e.target.value)} className="input font-mono" placeholder="invoice-issued" /></Field>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Channel">
             <Select value={form.channel} onChange={(e) => set('channel', e.target.value)} options={[
               { value: 'email', label: 'Email' }, { value: 'sms', label: 'SMS' }, { value: 'in_app', label: 'In-app' },
@@ -431,7 +431,7 @@ function TeamTab() {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <Card>
         <CardHeader title="Startup Ripple team" action={<Button size="sm" variant="secondary" icon="add" onClick={() => setOpen(true)}>Invite</Button>} />
         <QueryState isLoading={isLoading} isError={isError} minHeight={120}>
@@ -511,9 +511,9 @@ function ComplianceTab() {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <Card className="lg:col-span-2">
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Item icon="verified_user" title="NDPA 2023" hint="Consent, retention & subject-access flows configured" />
           <Item icon="shield" title="Tenant isolation" hint="Row-level scoping enforced on every endpoint" />
           <Item icon="history" title="Immutable audit" hint="Every super-admin action logged & exportable" />

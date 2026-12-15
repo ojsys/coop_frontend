@@ -54,7 +54,7 @@ export function AnalyticsPage() {
         subtitle="Revenue, growth, activation & retention across the whole portfolio"
         actions={
           <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1 rounded-md bg-sand-deep p-1">
+            <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-md bg-sand-deep p-1">
               {RANGES.map((r) => (
                 <button
                   key={r}
@@ -72,7 +72,7 @@ export function AnalyticsPage() {
         }
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile label="Monthly recurring rev." value={naira(overview?.mrr ?? 0, { compact: true })} icon="payments" iconTone="green" />
         <StatTile label="ARPU" value={naira(data?.arpu ?? 0, { compact: true })} icon="account_balance" iconTone="gold" foot="per cooperative" />
         <StatTile label="Net revenue retention" value={`${data?.net_revenue_retention ?? 100}%`} icon="trending_up" iconTone="green" />
@@ -83,7 +83,7 @@ export function AnalyticsPage() {
         {data && (
           <div className="space-y-4">
             {/* Revenue */}
-            <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.5fr_1fr]">
               <Card>
                 <CardHeader title="Monthly recurring revenue" subtitle={`Last ${months} months · ₦`} />
                 <TrendArea
@@ -109,7 +109,7 @@ export function AnalyticsPage() {
             </div>
 
             {/* Growth & activation */}
-            <div className="grid gap-4 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
               <Card>
                 <CardHeader title="New cooperatives" subtitle="provisioned per month" />
                 <BarSeries
@@ -140,7 +140,7 @@ export function AnalyticsPage() {
             </Card>
 
             {/* Portfolio */}
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <Card>
                 <CardHeader title="Feature adoption" subtitle="% of live cooperatives actively using" />
                 <div className="space-y-3">

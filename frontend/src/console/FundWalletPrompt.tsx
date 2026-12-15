@@ -98,7 +98,7 @@ export function WalletShortBanner({
   return (
     <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-gold/30 bg-gold-50 px-4 py-3">
       <Icon name="account_balance_wallet" size={20} className="shrink-0 text-gold-deep" />
-      <div className="min-w-0 flex-1 text-[13px] text-ink-soft">
+      <div className="min-w-0 flex-1 basis-52 text-[13px] text-ink-soft">
         <span className="font-semibold text-ink">Fund the disbursement wallet.</span>{' '}
         {waiting.length === 1 ? '1 approved loan needs' : `${waiting.length} approved loans need`}{' '}
         {naira(needed)} and the wallet holds {naira(walletBalance)} — {naira(short)} short.

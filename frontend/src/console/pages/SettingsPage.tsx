@@ -136,7 +136,7 @@ export function SettingsPage() {
       />
       <RenewPanel />
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader
             title="Society profile"
@@ -185,7 +185,7 @@ export function SettingsPage() {
           {!canBrand ? (
             <PlanFeatureNote feature="custom_branding" />
           ) : coop.data ? (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <BrandAssetField
                 label="Logo"
                 hint="Appears in the member app and atop PDF statements."
@@ -328,7 +328,7 @@ export function SettingsPage() {
               actual state, including "Verified" with no payment provider
               connected at all. Only facts this page can actually see are
               shown; the NDPA claim had no signal behind it and is gone. */}
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Compliance
               icon="verified_user"
               title="Privileged roles (2FA required)"
@@ -415,7 +415,7 @@ function ProfileModal({ open, onClose, coop }: { open: boolean; onClose: () => v
           onState={(v) => set('state', v)}
           onLga={(v) => set('lga', v)}
         />
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Currency">
             <input value={form.base_currency} onChange={(e) => set('base_currency', e.target.value)} className="input" maxLength={3} />
           </Field>
@@ -426,7 +426,7 @@ function ProfileModal({ open, onClose, coop }: { open: boolean; onClose: () => v
         <div className="rounded-xl border border-line bg-sand/50 p-3">
           <div className="mb-2 text-[13px] font-semibold text-ink">Contact details</div>
           <p className="mb-3 text-xs text-muted-2">Shown to members and printed at the foot of statements.</p>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="Email">
               <input type="email" value={form.contact_email} onChange={(e) => set('contact_email', e.target.value)} className="input" placeholder="hello@society.coop" />
             </Field>
@@ -614,7 +614,7 @@ function SavingsProductsCard() {
           <form onSubmit={submit} className="space-y-3.5">
             <Field label="Name"><input required value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} className="input" placeholder="Target Savings (Ajo)" /></Field>
             <Field label="Description"><input value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} className="input" /></Field>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Interest rate (%)"><input type="number" min="0" step="0.1" value={form.interest_rate} onChange={(e) => setForm((f) => ({ ...f, interest_rate: e.target.value }))} className="input" /></Field>
               <Field label="Counts contributions of" hint="Optional">
                 <Select value={form.contribution_type} onChange={(e) => setForm((f) => ({ ...f, contribution_type: e.target.value }))} options={[{ value: '', label: 'Total savings' }, ...types.map((t) => ({ value: String(t.id), label: t.name }))]} />
@@ -796,7 +796,7 @@ function CollectionAccountCard({
           subtitle="Another officer must approve it before anything changes"
         >
           <form onSubmit={submit} className="space-y-3.5">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <BankSelect
                 label="Bank name"
                 required
@@ -1034,7 +1034,7 @@ function PublicPageModal({ coop, onClose }: { coop: Cooperative; onClose: () => 
           <Field label="What members get" hint="Optional.">
             <textarea rows={3} maxLength={3000} value={form.member_benefits} onChange={(e) => set('member_benefits', e.target.value)} className="input" />
           </Field>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Field label="Year founded">
               <input inputMode="numeric" value={form.founded_year} maxLength={4}
                 onChange={(e) => set('founded_year', e.target.value.replace(/\D/g, ''))} className="input" placeholder="2012" />

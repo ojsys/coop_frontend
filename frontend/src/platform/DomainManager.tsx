@@ -84,11 +84,11 @@ function DomainSetupCard({ domain }: { domain: Domain }) {
   return (
     <div className="rounded-card border border-line bg-paper p-4">
       <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <Icon name="language" size={20} className="text-muted-2" />
+        <div className="flex min-w-0 items-center gap-2.5">
+          <Icon name="language" size={20} className="shrink-0 text-muted-2" />
           <div>
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-sm font-medium text-ink">{domain.domain}</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="break-all font-mono text-sm font-medium text-ink">{domain.domain}</span>
               {domain.is_primary && <Badge tone="green">Primary</Badge>}
             </div>
             <div className="text-xs text-muted-2">{domain.cooperative_name}</div>
@@ -112,7 +112,7 @@ function DomainSetupCard({ domain }: { domain: Domain }) {
       {!verified && (
         <div className="mt-3 space-y-2">
           <p className="text-xs font-medium text-ink-soft">Add this DNS record at the cooperative's domain provider:</p>
-          <div className="grid gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <Copyable label="Type" value={domain.verification.record_type} />
             <Copyable label="Host / Name" value={domain.verification.host} />
             <Copyable label="Points to (target)" value={domain.verification.target} />

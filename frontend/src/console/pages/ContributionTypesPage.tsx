@@ -51,7 +51,7 @@ export function ContributionTypesPage() {
       />
 
       <QueryState isLoading={isLoading} isError={isError}>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {data.map((t) => (
             <Card key={t.id}>
               <div className="flex items-start justify-between">
@@ -154,7 +154,7 @@ function EditTypeForm({ type, onClose }: { type: ContributionType; onClose: () =
         <Field label="Name">
           <input required value={form.name} onChange={(e) => set('name', e.target.value)} className="input" />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Frequency">
             <Select
               value={form.frequency}
@@ -256,7 +256,7 @@ function NewTypeModal({ open, onClose }: { open: boolean; onClose: () => void })
         <Field label="Name">
           <input required value={form.name} onChange={(e) => set('name', e.target.value)} className="input" placeholder="Building Fund" />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Frequency">
             <Select
               value={form.frequency}

@@ -73,7 +73,7 @@ export function WithdrawalsPage() {
         }
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-3">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <StatTile
           label="Awaiting approval"
           value={pending.data?.length ?? 0}

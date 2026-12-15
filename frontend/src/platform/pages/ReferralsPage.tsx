@@ -483,7 +483,7 @@ function ProgramForm({ initial }: { initial: NonNullable<ReturnType<typeof usePl
           </span>
         </span>
       </label>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Field label="Commission %">
           <input required inputMode="decimal" value={form.commission_percent} onChange={(e) => setForm({ ...form, commission_percent: e.target.value })} className="input font-mono" />
         </Field>

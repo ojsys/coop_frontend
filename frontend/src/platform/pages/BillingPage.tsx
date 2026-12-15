@@ -92,7 +92,7 @@ export function BillingPage() {
         actions={<Button size="sm" icon="add" onClick={() => setOpen(true)}>New invoice</Button>}
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile label="Monthly recurring rev." value={naira(summary?.mrr ?? 0, { compact: true })} icon="payments" iconTone="green" foot="active subscriptions" />
         <StatTile label="Outstanding" value={naira(summary?.outstanding ?? 0, { compact: true })} icon="account_balance_wallet" iconTone="gold" foot="sent + overdue" />
         <StatTile label="Overdue" value={naira(summary?.overdue_amount ?? 0, { compact: true })} icon="warning" iconTone="danger" foot={`${summary?.overdue_count ?? 0} invoice(s)`} />
@@ -104,7 +104,7 @@ export function BillingPage() {
           not revenue, and one that owes is not revenue either — but both are
           worth seeing next to the number. */}
       {summary?.subscriptions && (
-        <div className="mb-4 grid gap-3 sm:grid-cols-3">
+        <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <SubTile
             label="Billed"
             tone="green"
@@ -130,7 +130,7 @@ export function BillingPage() {
       )}
 
       {summary && summary.plan_tiers.length > 0 && (
-        <div className="mb-4 grid gap-4 md:grid-cols-3">
+        <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-3">
           {summary.plan_tiers.map((p) => (
             <Card key={p.plan_id}>
               <div className="font-display text-[15px] font-semibold text-ink">{p.name}</div>
@@ -213,7 +213,7 @@ function NewInvoiceModal({ open, onClose }: { open: boolean; onClose: () => void
         <Field label="Cooperative" interactive>
           <CooperativeSearchSelect value={coopId} onChange={setCoopId} />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Invoice number" hint="Auto-generated — editable">
             <input required value={form.number} onChange={(e) => set('number', e.target.value)} className="input font-mono" placeholder="INV-2026-206" />
           </Field>
@@ -221,7 +221,7 @@ function NewInvoiceModal({ open, onClose }: { open: boolean; onClose: () => void
             <input required type="number" min="0" step="0.01" value={form.amount} onChange={(e) => set('amount', e.target.value)} className="input" placeholder="35000" />
           </Field>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Period">
             <input value={form.period_label} onChange={(e) => set('period_label', e.target.value)} className="input" placeholder="Jul 2026" />
           </Field>
@@ -284,7 +284,7 @@ function EditInvoiceForm({ invoice, onClose }: { invoice: Invoice; onClose: () =
   return (
     <Modal open onClose={onClose} title={`Edit ${invoice.number}`} subtitle={invoice.cooperative_name}>
       <form onSubmit={submit} className="space-y-3.5">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Invoice number">
             <input required value={form.number} onChange={(e) => set('number', e.target.value)} className="input font-mono" />
           </Field>
@@ -292,7 +292,7 @@ function EditInvoiceForm({ invoice, onClose }: { invoice: Invoice; onClose: () =
             <input required type="number" min="0" step="0.01" value={form.amount} onChange={(e) => set('amount', e.target.value)} className="input" />
           </Field>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Period">
             <input value={form.period_label} onChange={(e) => set('period_label', e.target.value)} className="input" />
           </Field>

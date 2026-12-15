@@ -112,7 +112,7 @@ export function AnnouncementsPage() {
     <div>
       <PageHeader title="Announcements" subtitle="Broadcast in-app, SMS, email & WhatsApp · members choose channels" />
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1fr]">
         <Card>
           <CardHeader title="New announcement" />
           <form onSubmit={submit} className="space-y-3.5">
@@ -122,7 +122,7 @@ export function AnnouncementsPage() {
             <Field label="Message">
               <textarea required rows={4} value={body} onChange={(e) => setBody(e.target.value)} className="input resize-none" placeholder="Dear members, …" />
             </Field>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Audience">
                 <Select value={audience} onChange={(e) => setAudience(e.target.value)} options={[
                   { value: 'all', label: 'All members' },

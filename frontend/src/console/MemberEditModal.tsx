@@ -101,7 +101,7 @@ function MemberEditForm({ member, onClose }: { member: Member; onClose: () => vo
         <Field label="Full name">
           <input required value={form.full_name} onChange={(e) => set('full_name', e.target.value)} className="input" />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Member no." hint="Assigned automatically">
             <input value={member.member_no} readOnly disabled className="input font-mono" />
           </Field>
@@ -119,7 +119,7 @@ function MemberEditForm({ member, onClose }: { member: Member; onClose: () => vo
           </Field>
         )}
         <AccessCodePanel member={member} />
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {/* Offices and shares are for members; a non-member's record keeps
               neither (the server refuses both). Convert them first. */}
           {isMember ? (
@@ -160,7 +160,7 @@ function MemberEditForm({ member, onClose }: { member: Member; onClose: () => vo
         <details className="rounded-lg border border-line bg-paper px-3.5 py-2.5">
           <summary className="cursor-pointer text-[13px] font-medium text-ink-soft">KYC & personal details</summary>
           <div className="mt-3 space-y-3.5">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Date of birth">
                 <input type="date" value={form.date_of_birth} onChange={(e) => set('date_of_birth', e.target.value)} className="input" />
               </Field>
@@ -172,11 +172,11 @@ function MemberEditForm({ member, onClose }: { member: Member; onClose: () => vo
             </div>
             <Field label="Occupation"><input value={form.occupation} onChange={(e) => set('occupation', e.target.value)} className="input" /></Field>
             <Field label="Address"><input value={form.address} onChange={(e) => set('address', e.target.value)} className="input" /></Field>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Next of kin"><input value={form.next_of_kin_name} onChange={(e) => set('next_of_kin_name', e.target.value)} className="input" /></Field>
               <Field label="Kin phone"><input value={form.next_of_kin_phone} onChange={(e) => set('next_of_kin_phone', e.target.value)} className="input" /></Field>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <BankSelect
                 name={form.bank_name}
                 code={form.bank_code}

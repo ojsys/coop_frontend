@@ -70,14 +70,14 @@ export function FeaturedPage() {
         }
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile label="Featured now" icon="star" value={s ? `${s.live} of ${s.featured_slots}` : '—'} />
         <StatTile label="Scheduled" icon="schedule" iconTone="neutral" value={s ? num(s.scheduled) : '—'} />
         <StatTile label="Revenue, last 30 days" icon="payments" iconTone="gold" value={s ? naira(s.revenue_30d) : '—'} />
         <StatTile label="Revenue, all time" icon="savings" iconTone="gold" value={s ? naira(s.revenue_total) : '—'} />
       </div>
 
-      <div className="mb-4 grid gap-4 lg:grid-cols-[1fr_1.4fr]">
+      <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.4fr]">
         <SettingsCard />
         <PackagesCard />
       </div>
@@ -114,7 +114,7 @@ function SettingsCard() {
       <QueryState isLoading={isLoading} isError={isError} minHeight={120}>
         {values && (
           <form onSubmit={save} className="space-y-3">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Places in the top list">
                 <input type="number" min={3} max={50} value={values.top}
                   onChange={(e) => setForm({ ...values, top: e.target.value })} className="input" />
@@ -263,7 +263,7 @@ function PackageModal({
         <Field label="Name">
           <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="input" placeholder="1 month" />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Days">
             <input required type="number" min={1} max={366} value={form.days} onChange={(e) => setForm({ ...form, days: e.target.value })} className="input" />
           </Field>

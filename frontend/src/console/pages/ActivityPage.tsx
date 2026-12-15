@@ -63,12 +63,12 @@ export function ActivityPage() {
         title="Activity"
         subtitle="What has happened in this cooperative, straight from the audit trail"
         actions={
-          <div className="flex items-center gap-1 rounded-md bg-sand-deep p-1">
+          <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-md bg-sand-deep p-1">
             {WINDOWS.map((w) => (
               <button
                 key={w}
                 onClick={() => setDays(w)}
-                className={`rounded px-3 py-1 text-[13px] font-medium transition ${
+                className={`shrink-0 whitespace-nowrap rounded px-3 py-1 text-[13px] font-medium transition ${
                   days === w ? 'bg-card text-ink shadow-soft' : 'text-muted hover:text-ink'
                 }`}
               >
@@ -80,7 +80,7 @@ export function ActivityPage() {
       />
 
       <QueryState isLoading={isLoading} isError={isError}>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <StatTile
             label="Recorded events"
             value={num(t?.audit_events ?? 0)}
@@ -110,7 +110,7 @@ export function ActivityPage() {
           />
         </div>
 
-        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card>
             <CardHeader title="Activity per day" subtitle="Events recorded each day" />
             <TrendArea data={data?.daily ?? []} xKey="day" yKey="events" format="count" />
@@ -127,7 +127,7 @@ export function ActivityPage() {
           </Card>
         </div>
 
-        <div className="mt-4 grid gap-4 lg:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
           <Card className="lg:col-span-2" padded={false}>
             <div className="border-b border-line px-4 py-3">
               <div className="font-display text-[15px] font-semibold text-ink">

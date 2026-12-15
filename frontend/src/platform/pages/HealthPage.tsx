@@ -56,7 +56,7 @@ export function HealthPage() {
         actions={<Button size="sm" icon="add" variant="secondary" onClick={() => setIncidentOpen(true)}>Log incident</Button>}
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile label="Fleet healthy" value={`${fleet.data?.healthy ?? 0}/${fleet.data?.total ?? 0}`} icon="verified" iconTone="green" foot={`${fleet.data?.at_risk_count ?? 0} at risk`} />
         <StatTile label="Webhook success" value={`${monitor.data?.success_rate ?? 100}%`} icon="webhook" iconTone="green" foot={`${monitor.data?.window_days ?? 14}d`} />
         <StatTile label="Recon exceptions" value={monitor.data?.exceptions ?? 0} icon="report" iconTone="gold" />
@@ -95,7 +95,7 @@ export function HealthPage() {
         </QueryState>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Payment monitor */}
         <Card>
           <CardHeader
@@ -124,9 +124,9 @@ export function HealthPage() {
           <QueryState isLoading={health.isLoading} isError={health.isError} minHeight={120}>
             <div className="space-y-2.5">
               {(health.data?.provider_history ?? []).map((p) => (
-                <div key={p.id} className="flex items-center gap-3 rounded-lg border border-line bg-paper px-3 py-2.5">
+                <div key={p.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-line bg-paper px-3 py-2.5">
                   <Icon name={KIND_ICON[p.kind] ?? 'extension'} size={18} className="text-muted-2" />
-                  <span className="flex-1 text-sm font-medium text-ink">{p.name}</span>
+                  <span className="min-w-0 flex-1 basis-32 text-sm font-medium text-ink">{p.name}</span>
                   <Sparkline values={p.history.map((h) => h.latency_ms)} width={90} height={26} color={provTone(p.status) === 'green' ? '#0b4f3a' : '#d99e2b'} />
                   <span className="w-14 text-right font-mono text-xs text-muted-2">{p.latency_ms}ms</span>
                   <Badge tone={provTone(p.status)} dot>{p.status}</Badge>
@@ -151,10 +151,10 @@ export function HealthPage() {
           <div className="space-y-2">
             {incidents.length === 0 && <p className="py-2 text-sm text-muted">No incidents logged.</p>}
             {incidents.slice(0, 6).map((i) => (
-              <div key={i.id} className="flex items-start gap-2.5 rounded-lg border border-line bg-paper px-3 py-2.5">
+              <div key={i.id} className="flex flex-wrap items-start gap-2.5 rounded-lg border border-line bg-paper px-3 py-2.5">
                 <Icon name="crisis_alert" size={17} className={sevTone(i.severity) === 'danger' ? 'text-danger' : 'text-gold-deep'} />
-                <div className="flex-1">
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0 flex-1 basis-40">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[13px] font-medium text-ink">{i.title}</span>
                     <Badge tone={sevTone(i.severity)}>{i.severity_display}</Badge>
                     <Badge tone={i.status === 'resolved' ? 'green' : 'gold'} dot>{i.status_display}</Badge>

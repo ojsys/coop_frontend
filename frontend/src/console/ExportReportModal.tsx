@@ -83,7 +83,7 @@ export function ExportReportModal({
           })}
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="From">
             <input type="date" value={start} max={end} onChange={(e) => setStart(e.target.value)} className="input" />
           </Field>

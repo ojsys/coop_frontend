@@ -34,7 +34,7 @@ export function VerificationBanner() {
     return (
       <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-card px-4 py-3">
         <Icon name="schedule" size={20} className="shrink-0 text-muted" />
-        <div className="min-w-0 flex-1 text-[13px] text-ink-soft">
+        <div className="min-w-0 flex-1 basis-52 text-[13px] text-ink-soft">
           <span className="font-semibold text-ink">{trialLabel(trialDaysLeft)}.</span>{' '}
           We'll email an invoice for the {plan?.name ?? 'your'} plan when it ends.
         </div>
@@ -75,7 +75,7 @@ export function VerificationBanner() {
           size={20}
           className={`shrink-0 ${status === 'changes_requested' ? 'text-danger' : 'text-gold-deep'}`}
         />
-        <div className="min-w-0 flex-1 text-[13px] text-ink-soft">
+        <div className="min-w-0 flex-1 basis-52 text-[13px] text-ink-soft">
           <span className="font-semibold text-ink">{copy.title}</span> {copy.body}
           {trialDaysLeft != null && (
             <span className="ml-1 whitespace-nowrap text-muted">· {trialLabel(trialDaysLeft)}</span>

@@ -51,24 +51,24 @@ export function GovernancePage() {
       {/* Meetings */}
       <h3 className="mb-2 font-display text-[15px] font-semibold text-ink">Meetings</h3>
       <QueryState isLoading={meetings.isLoading} isError={meetings.isError}>
-        <div className="mb-6 grid gap-3 md:grid-cols-2">
+        <div className="mb-6 grid grid-cols-1 gap-3 md:grid-cols-2">
           {(meetings.data ?? []).length === 0 && (
             <Card><p className="py-4 text-center text-sm text-muted">No meetings scheduled yet.</p></Card>
           )}
           {(meetings.data ?? []).map((m) => (
             <Card key={m.id}>
               <div className="flex items-start gap-3">
-                <div className="flex flex-col items-center rounded-lg bg-green-50 px-2.5 py-1.5 text-green">
+                <div className="flex shrink-0 flex-col items-center rounded-lg bg-green-50 px-2.5 py-1.5 text-green">
                   <span className="font-display text-xl font-semibold leading-none">{new Date(m.scheduled_at).getDate()}</span>
                   <span className="text-[10px] uppercase">{new Date(m.scheduled_at).toLocaleDateString('en-NG', { month: 'short' })}</span>
                 </div>
-                <div className="flex-1">
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <h4 className="font-display text-[15px] font-semibold text-ink">{m.title}</h4>
                     <StatusPill status={m.status} />
                   </div>
                   <p className="mt-0.5 text-[13px] text-muted">{m.location || '—'} · {longDate(m.scheduled_at)}</p>
-                  <div className="mt-1 flex items-center gap-3 text-xs text-muted-2">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-2">
                     <span className="flex items-center gap-1"><Icon name="groups" size={14} /> {m.attendance_count} attended</span>
                     {m.proxy_enabled && <span className="flex items-center gap-1"><Icon name="how_to_reg" size={14} /> proxy on</span>}
                   </div>
@@ -84,9 +84,9 @@ export function GovernancePage() {
       </QueryState>
 
       {/* Resolutions register */}
-      <div className="mb-3 flex items-center justify-between">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-display text-[15px] font-semibold text-ink">Resolutions register</h3>
-        <div className="flex gap-2 text-xs">
+        <div className="flex shrink-0 gap-2 text-xs">
           <Badge tone="green">{passed} passed</Badge>
           <Badge tone="neutral">{failed} failed</Badge>
         </div>
@@ -125,9 +125,9 @@ function ResolutionCard({ r, meetings }: { r: Resolution; meetings: Meeting[] })
 
   return (
     <Card>
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex-1">
-          <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
             <h4 className="font-display text-[15px] font-semibold text-ink">{r.title}</h4>
             <StatusPill status={r.status} />
             {r.outcome !== 'pending' && <Badge tone={r.outcome === 'passed' ? 'green' : 'neutral'}>{r.outcome}</Badge>}
@@ -144,7 +144,7 @@ function ResolutionCard({ r, meetings }: { r: Resolution; meetings: Meeting[] })
             </div>
           )}
         </div>
-        <div className="flex flex-col items-end gap-2">
+        <div className="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end">
           {r.status === 'draft' && <Button size="sm" icon="lock_open" onClick={() => run('open')} loading={action.isPending}>Open vote</Button>}
           {r.status === 'open' && <Button size="sm" variant="secondary" icon="how_to_vote" onClick={() => run('close')} loading={action.isPending}>Close vote</Button>}
           <div className="flex gap-1">
@@ -199,7 +199,7 @@ function MeetingDetailModal({ meeting, onClose }: { meeting: Meeting; onClose: (
   return (
     <Modal open onClose={onClose} width={640} title={meeting.title} subtitle={longDate(meeting.scheduled_at)}>
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Status">
             <Select value={status} onChange={(e) => setStatus(e.target.value)} options={[
               { value: 'scheduled', label: 'Scheduled' }, { value: 'in_progress', label: 'In progress' }, { value: 'concluded', label: 'Concluded' },
@@ -268,7 +268,7 @@ function MeetingForm({ meeting, onClose }: { meeting?: Meeting; onClose: () => v
       <Field label="Title"><input required value={form.title} onChange={(e) => set('title', e.target.value)} className="input" placeholder="AGM 2026" /></Field>
       <Field label="Location"><input value={form.location} onChange={(e) => set('location', e.target.value)} className="input" placeholder="Civic Centre, Lagos & online" /></Field>
       <Field label="Agenda"><textarea rows={2} value={form.agenda} onChange={(e) => set('agenda', e.target.value)} className="input resize-none" /></Field>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Date & time"><input required type="datetime-local" value={form.scheduled_at} onChange={(e) => set('scheduled_at', e.target.value)} className="input" /></Field>
         <Field label="Proxy attendance">
           <Select value={form.proxy_enabled ? 'yes' : 'no'} onChange={(e) => set('proxy_enabled', e.target.value === 'yes')} options={[{ value: 'yes', label: 'Enabled' }, { value: 'no', label: 'Disabled' }]} />
@@ -316,7 +316,7 @@ function ResolutionForm({ resolution, meetings, onClose }: { resolution?: Resolu
     <form onSubmit={submit} className="space-y-3.5">
       <Field label="Title"><input required value={form.title} onChange={(e) => set('title', e.target.value)} className="input" placeholder="Increase monthly dues to ₦6,000" /></Field>
       <Field label="Description"><textarea rows={3} value={form.description} onChange={(e) => set('description', e.target.value)} className="input resize-none" /></Field>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Meeting" hint="Optional">
           <Select value={form.meeting} onChange={(e) => set('meeting', e.target.value)} options={[{ value: '', label: 'No meeting' }, ...meetings.map((m) => ({ value: String(m.id), label: m.title }))]} />
         </Field>

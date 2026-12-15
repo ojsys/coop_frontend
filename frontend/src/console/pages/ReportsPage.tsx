@@ -99,7 +99,7 @@ export function ReportsPage() {
         }
       />
 
-      <div className="mb-5 grid gap-4 md:grid-cols-3">
+      <div className="mb-5 grid grid-cols-1 gap-4 md:grid-cols-3">
         {reports.map((r) => (
           <Card key={r.title} onClick={r.onClick} className="cursor-pointer transition hover:border-green-100 hover:shadow-float">
             <div className="flex items-start gap-3">
@@ -120,7 +120,7 @@ export function ReportsPage() {
 
       <h3 className="mb-2 font-display text-[15px] font-semibold text-ink">Financial statements</h3>
       <p className="mb-3 text-[13px] text-muted">Generated live from the immutable double-entry ledger.</p>
-      <div className="mb-6 grid gap-4 md:grid-cols-3">
+      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
         {([
           { key: 'trial', icon: 'balance', title: 'Trial balance', hint: 'All account balances — debits must equal credits' },
           { key: 'income', icon: 'trending_up', title: 'Income statement', hint: 'Income less expenses = surplus/deficit' },

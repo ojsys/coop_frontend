@@ -155,7 +155,7 @@ export function MembersPage() {
               className="w-full bg-transparent text-sm outline-none placeholder:text-muted-2"
             />
           </div>
-          <div className="flex items-center gap-1 rounded-md bg-sand-deep p-1">
+          <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-md bg-sand-deep p-1">
             {FILTERS.map((f) => (
               <button
                 key={f}
@@ -163,7 +163,7 @@ export function MembersPage() {
                   setFilter(f)
                   setPage(1)
                 }}
-                className={`rounded px-3 py-1 text-[13px] font-medium capitalize transition ${
+                className={`shrink-0 whitespace-nowrap rounded px-3 py-1 text-[13px] font-medium capitalize transition ${
                   filter === f ? 'bg-card text-ink shadow-soft' : 'text-muted hover:text-ink'
                 }`}
               >
@@ -366,7 +366,7 @@ function AddMemberModal({ open, onClose }: { open: boolean; onClose: () => void 
         <Field label="Full name">
           <input required value={form.full_name} onChange={(e) => set('full_name', e.target.value)} className="input" placeholder="Ada Nwosu" />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Phone" hint="They sign in with it.">
             <input type="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} className="input" placeholder="0803 000 0000" />
           </Field>

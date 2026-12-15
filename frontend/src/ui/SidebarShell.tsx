@@ -160,7 +160,7 @@ export function SidebarShell({
                   {({ isActive }) => (
                     <>
                       <Icon name={item.icon} size={20} fill={isActive} className="shrink-0" />
-                      <span className={`truncate ${expanded ? '' : 'hidden md:inline'}`}>{item.label}</span>
+                      <span className={`min-w-0 ${expanded ? '' : 'hidden md:inline'}`}>{item.label}</span>
                       {item.badge ? (
                         <>
                           <span

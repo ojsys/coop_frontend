@@ -230,7 +230,7 @@ function DeclareModal({ surplus, onClose }: { surplus?: DividendSurplus; onClose
             </button>
           ))}
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Period">
             <input required value={form.period_label} onChange={(e) => set('period_label', e.target.value)} className="input" placeholder="FY2025" />
           </Field>

@@ -70,9 +70,9 @@ export function CooperativeDetailPage() {
       <QueryState isLoading={isLoading} isError={isError}>
         {coop && (
           <>
-            <div className="mb-5 flex items-center gap-4">
+            <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2">
               <Avatar name={coop.name} size={52} />
-              <div className="flex-1">
+              <div className="min-w-0 flex-1 basis-48">
                 <PageHeader
                   title={coop.name}
                   subtitle={`${coop.state || '—'} · Reg. ${coop.registration_no || '—'} · provisioned ${longDate(coop.created_at)}`}
@@ -81,19 +81,19 @@ export function CooperativeDetailPage() {
               <StatusPill status={coop.status} />
             </div>
 
-            <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <StatTile label="Plan" value={coop.plan_name ?? '—'} icon="workspace_premium" iconTone="gold" />
               <StatTile label="Member cap" value={memberCap(coop.member_cap)} icon="groups" iconTone="green" />
               <StatTile label="Currency" value={coop.base_currency} icon="payments" iconTone="neutral" />
               <StatTile label="Type" value={coop.coop_type || '—'} icon="category" iconTone="neutral" />
             </div>
 
-            <div className="mb-4 flex items-center gap-1 rounded-lg border border-line bg-card p-1">
+            <div className="mb-4 flex items-center gap-1 overflow-x-auto rounded-lg border border-line bg-card p-1">
               {(['overview', 'members', 'config', 'support'] as const).map((t) => (
                 <button
                   key={t}
                   onClick={() => setTab(t)}
-                  className={`rounded-md px-4 py-1.5 text-sm font-medium capitalize transition ${
+                  className={`shrink-0 whitespace-nowrap rounded-md px-4 py-1.5 text-sm font-medium capitalize transition ${
                     tab === t ? 'bg-green-50 text-green' : 'text-muted hover:bg-sand-deep'
                   }`}
                 >
@@ -103,7 +103,7 @@ export function CooperativeDetailPage() {
             </div>
 
             {tab === 'overview' && (
-              <div className="grid gap-4 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <OnboardingCard coopId={coop.id} />
                 <Card>
                   <CardHeader
@@ -217,13 +217,13 @@ function ConfigTab({ coop }: { coop: Cooperative }) {
   const overrideValue = override ?? subscription?.price_override ?? ''
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <Card>
         <CardHeader
           title="Society profile"
           action={<Button size="sm" variant="secondary" icon="edit" onClick={() => setProfileOpen(true)}>Edit</Button>}
         />
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Detail label="Name" value={coop.name} />
           <Detail label="Type" value={coop.coop_type || '—'} />
           <Detail label="State / LGA" value={`${coop.state || '—'}${coop.lga ? ` · ${coop.lga}` : ''}`} />
@@ -247,7 +247,7 @@ function ConfigTab({ coop }: { coop: Cooperative }) {
             />
           </Field>
           {subscription && (
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Billing">
                 <Select
                   value={subscription.billing_cycle}
@@ -371,7 +371,7 @@ function ProfileModal({ coop, onClose }: { coop: Cooperative; onClose: () => voi
         <Field label="Society name">
           <input required value={form.name} onChange={(e) => set('name', e.target.value)} className="input" />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <CoopTypeSelect value={form.coop_type} onChange={(v) => set('coop_type', v)} />
           <Field label="Plan tier">
             <Select
@@ -393,7 +393,7 @@ function ProfileModal({ coop, onClose }: { coop: Cooperative; onClose: () => voi
           onState={(v) => set('state', v)}
           onLga={(v) => set('lga', v)}
         />
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Currency"><input value={form.base_currency} maxLength={3} onChange={(e) => set('base_currency', e.target.value)} className="input" /></Field>
           <Field label="Brand"><input type="color" value={form.brand_color} onChange={(e) => set('brand_color', e.target.value)} className="input h-[38px] p-1" /></Field>
         </div>
@@ -480,7 +480,7 @@ function MembersTab({ coop, initialViewing = null }: { coop: Cooperative; initia
 
   return (
     <div className="grid gap-4">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile label="People" value={num(members.length)} icon="group" iconTone="green" />
         <StatTile label="Officers" value={num(officers.length)} icon="shield_person" iconTone="gold" />
         <StatTile label="Non-members" value={num(nonMembers.length)} icon="person_outline" iconTone="neutral" />
@@ -783,7 +783,7 @@ function SupportTab({ coop }: { coop: Cooperative }) {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {/* Support tickets */}
       <Card className="lg:col-span-2" padded={false}>
         <div className="flex items-center justify-between px-5 py-4">

@@ -89,7 +89,7 @@ export function PayoutsPage() {
         }
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatTile label="In flight" value={flight.length} icon="flight_takeoff" iconTone="gold" />
         <StatTile label="In flight · value" value={naira(flightValue)} icon="pending_actions" iconTone="gold" />
         <StatTile label="Paid out" value={naira(paidValue)} icon="payments" iconTone="green" />

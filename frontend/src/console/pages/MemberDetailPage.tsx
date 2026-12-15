@@ -77,7 +77,7 @@ export function MemberDetailPage() {
 
       <QueryState isLoading={isLoading} isError={isError}>
         {member && (
-          <div className="grid gap-4 lg:grid-cols-[340px_1fr]">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[340px_1fr]">
             <div className="space-y-4">
               <Card>
                 <div className="flex items-center gap-3">
@@ -118,7 +118,7 @@ export function MemberDetailPage() {
                 )}
               </Card>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-2">
                 <StatTile label="Total savings" value={naira(member.savings_balance)} icon="savings" iconTone="green" />
                 <StatTile label="Share capital" value={naira(member.share_capital)} icon="paid" iconTone="gold" />
               </div>
@@ -233,7 +233,7 @@ function SavingsGoalsCard({ membershipId }: { membershipId: number }) {
               <Select required value={form.product} onChange={(e) => setForm((f) => ({ ...f, product: e.target.value }))} options={[{ value: '', label: 'Select…' }, ...products.map((p) => ({ value: String(p.id), label: p.name }))]} />
             </Field>
             <Field label="Goal name"><input required value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} className="input" placeholder="New shop" /></Field>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Target (₦)"><input required type="number" min="0" value={form.target_amount} onChange={(e) => setForm((f) => ({ ...f, target_amount: e.target.value }))} className="input" /></Field>
               <Field label="Target date"><input type="date" value={form.target_date} onChange={(e) => setForm((f) => ({ ...f, target_date: e.target.value }))} className="input" /></Field>
             </div>

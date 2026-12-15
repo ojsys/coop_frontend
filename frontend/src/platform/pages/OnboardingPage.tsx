@@ -63,14 +63,14 @@ export function OnboardingPage() {
         }
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-3">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <StatTile label="In onboarding" value={active.length} icon="conveyor_belt" iconTone="green" />
         <StatTile label="At go-live" value={atGoLive} icon="rocket_launch" iconTone="gold" />
         <StatTile label="Completed" value={completed} icon="task_alt" iconTone="green" />
       </div>
 
       <QueryState isLoading={isLoading} isError={isError} minHeight={240}>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           {STAGES.map((stage) => {
             const inStage = active.filter((i) => i.stage === stage.key)
             return (
@@ -177,14 +177,14 @@ function StartOnboardingModal({ open, onClose }: { open: boolean; onClose: () =>
         <Field label="Registered name">
           <input required value={form.name} onChange={(e) => set('name', e.target.value)} className="input" placeholder="Kano Millers Union" />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Registration number">
             <input value={form.registration_no} onChange={(e) => set('registration_no', e.target.value)} className="input" placeholder="KN/2026/0043" />
           </Field>
           <CoopTypeSelect value={form.coop_type} onChange={(v) => set('coop_type', v)} />
         </div>
         <LocationSelect country={form.country} state={form.state} lga={form.lga} onCountry={(v) => set('country', v)} onState={(v) => set('state', v)} onLga={(v) => set('lga', v)} />
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Plan tier">
             <Select
               value={form.tier}

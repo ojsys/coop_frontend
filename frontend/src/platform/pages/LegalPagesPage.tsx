@@ -119,7 +119,7 @@ function Editor({ doc, onClose }: { doc?: LegalDoc; onClose: () => void }) {
     <Modal open onClose={onClose} title={doc ? `Edit ${doc.title}` : 'New legal page'} width={980}>
       <form onSubmit={submit}>
         <div className="max-h-[74vh] space-y-4 overflow-y-auto pr-1">
-          <div className="grid gap-4 sm:grid-cols-[1fr_200px_170px]">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_200px_170px]">
             <Field label="Title">
               <input required value={form.title} onChange={(e) => set('title', e.target.value)} className="input" />
             </Field>
@@ -168,7 +168,7 @@ function Editor({ doc, onClose }: { doc?: LegalDoc; onClose: () => void }) {
             </div>
 
             {view === 'write' ? (
-              <div className="grid gap-3 lg:grid-cols-[1fr_220px]">
+              <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1fr_220px]">
                 <textarea
                   required
                   value={form.body}

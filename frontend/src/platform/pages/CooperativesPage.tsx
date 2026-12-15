@@ -60,7 +60,7 @@ export function CooperativesPage() {
     { key: 'cap', header: 'Member cap', align: 'right', render: (c) => <span className="font-mono tnum">{memberCap(c.member_cap)}</span> },
     { key: 'plan', header: 'Plan', render: (c) => <Badge tone="neutral">{c.plan_name ?? TIER_LABEL[c.tier] ?? c.tier}</Badge> },
     { key: 'status', header: 'Status', render: (c) => <StatusPill status={c.status} /> },
-    { key: 'chev', header: '', align: 'right', render: () => <Icon name="chevron_right" size={20} className="text-faint" /> },
+    { key: 'chev', header: '', align: 'right', hideOnPhone: true, render: () => <Icon name="chevron_right" size={20} className="text-faint" /> },
   ]
 
   return (

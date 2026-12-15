@@ -45,7 +45,7 @@ export function GuideLayout({
     <div>
       <PageHeader title={title} subtitle={subtitle} />
 
-      <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[220px_1fr]">
         {/* Topics */}
         <aside className="lg:sticky lg:top-4 lg:self-start">
           <div className="mb-3 flex items-center gap-2 rounded-md border border-line bg-card px-3 py-2">

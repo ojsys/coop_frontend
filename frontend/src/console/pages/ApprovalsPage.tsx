@@ -68,9 +68,9 @@ export function ApprovalsPage() {
           {approvals.length === 0 && <Card><p className="py-6 text-center text-sm text-muted">No approval requests.</p></Card>}
           {approvals.map((a) => (
             <Card key={a.id}>
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <div className="flex items-center gap-2">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-display text-[15px] font-semibold text-ink">{a.action_display}</span>
                     <Badge tone={tone(a.status)} dot>{a.status_display}</Badge>
                   </div>
@@ -82,7 +82,7 @@ export function ApprovalsPage() {
                   </div>
                 </div>
                 {a.status === 'pending' && (
-                  <div className="flex gap-1.5">
+                  <div className="flex shrink-0 gap-1.5">
                     <Button size="sm" icon="check" onClick={() => decide(a, 'approve')}>Approve</Button>
                     <Button size="sm" variant="secondary" onClick={() => decide(a, 'reject')}>Reject</Button>
                   </div>

@@ -92,7 +92,7 @@ export function ProvisionPage() {
             <Field label="Registered name">
               <input value={form.name} onChange={(e) => set('name', e.target.value)} className="input" placeholder="Lagos Drivers Union MCS" />
             </Field>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Registration number">
                 <input value={form.registration_no} onChange={(e) => set('registration_no', e.target.value)} className="input" placeholder="LSCS/2026/1187" />
               </Field>
@@ -125,7 +125,7 @@ export function ProvisionPage() {
             <p className="text-[13px] text-muted">
               Starts on the Starter plan's free trial. The member cap follows the plan.
             </p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Primary admin (Chairperson)">
                 <input value={form.admin_name} onChange={(e) => set('admin_name', e.target.value)} className="input" placeholder="Musa Danladi" />
               </Field>

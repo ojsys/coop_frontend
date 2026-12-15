@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useIsPhone } from '@/lib/useMediaQuery'
 
 export interface Column<T> {
   key: string
@@ -6,6 +7,9 @@ export interface Column<T> {
   render: (row: T) => ReactNode
   align?: 'left' | 'right' | 'center'
   className?: string
+  /** Leave this column out of the phone card view (it repeats the title, or
+   *  is decoration such as a chevron). */
+  hideOnPhone?: boolean
 }
 
 export function Table<T>({
@@ -23,6 +27,58 @@ export function Table<T>({
 }) {
   const alignCls = (a?: string) =>
     a === 'right' ? 'text-right' : a === 'center' ? 'text-center' : 'text-left'
+
+  // A wide table on a phone means scrolling sideways to find a figure. Below
+  // md each row becomes a card: the first column is its title, the other
+  // labelled columns are lines under it, and unlabelled ones (actions) sit
+  // in the card's corner.
+  const isPhone = useIsPhone()
+  if (isPhone) {
+    const [first, ...others] = columns.filter((c) => !c.hideOnPhone)
+    const labelled = others.filter((c) => hasHeader(c.header))
+    const corner = others.filter((c) => !hasHeader(c.header))
+    if (rows.length === 0) {
+      return (
+        <div className="px-4 py-10 text-center">
+          {empty ?? <span className="text-sm text-muted">No records.</span>}
+        </div>
+      )
+    }
+    return (
+      <ul className="divide-y divide-line/60">
+        {rows.map((row, i) => (
+          <li
+            key={rowKey(row, i)}
+            onClick={onRowClick ? () => onRowClick(row) : undefined}
+            className={`px-4 py-3 text-sm ${onRowClick ? 'cursor-pointer active:bg-sand/60' : ''}`}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0 flex-1 break-words text-ink-soft">{first && first.render(row)}</div>
+              {corner.length > 0 && (
+                <div className="flex shrink-0 items-center gap-1" onClick={(e) => e.stopPropagation()}>
+                  {corner.map((c) => (
+                    <span key={c.key}>{c.render(row)}</span>
+                  ))}
+                </div>
+              )}
+            </div>
+            {labelled.length > 0 && (
+              <dl className="mt-2 space-y-1">
+                {labelled.map((c) => (
+                  <div key={c.key} className="flex items-baseline justify-between gap-3">
+                    <dt className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-muted-2">
+                      {c.header}
+                    </dt>
+                    <dd className="min-w-0 text-right text-ink-soft [overflow-wrap:anywhere]">{c.render(row)}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </li>
+        ))}
+      </ul>
+    )
+  }
 
   return (
     <div className="overflow-x-auto">
@@ -70,6 +126,10 @@ export function Table<T>({
   )
 }
 
+function hasHeader(h: ReactNode): boolean {
+  return h !== '' && h !== null && h !== undefined && h !== false
+}
+
 export function Pagination({
   page,
   pageSize,
@@ -85,7 +145,7 @@ export function Pagination({
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1
   const to = Math.min(page * pageSize, total)
   return (
-    <div className="flex items-center justify-between px-4 py-3 text-[13px] text-muted">
+    <div className="flex items-center justify-between gap-3 px-4 py-3 text-[13px] text-muted">
       <span>
         Showing {from}–{to} of {total.toLocaleString()}
       </span>
