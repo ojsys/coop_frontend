@@ -13,7 +13,7 @@ import { CooperativeSearchSelect } from '@/ui/CooperativeSearchSelect'
 import { useToast } from '@/ui/toast'
 import { apiErrorMessage } from '@/lib/apiError'
 import { useInvoices, useBillingSummary, useNextInvoiceNumber } from '@/api/hooks'
-import { useInvoicesCrud } from '@/api/mutations'
+import { useInvoicesCrud, usePromoTrial, type PromoTrialReport } from '@/api/mutations'
 import { naira, shortDate } from '@/lib/format'
 import type { Invoice } from '@/api/types'
 
@@ -21,6 +21,7 @@ export function BillingPage() {
   const { data: invoices = [], isLoading, isError } = useInvoices()
   const { data: summary } = useBillingSummary()
   const [open, setOpen] = useState(false)
+  const [promoOpen, setPromoOpen] = useState(false)
   const [editing, setEditing] = useState<Invoice | null>(null)
   const { action } = useInvoicesCrud()
   const toast = useToast()
@@ -89,7 +90,12 @@ export function BillingPage() {
       <PageHeader
         title="Billing & Subscriptions"
         subtitle="Live invoices and MRR across every cooperative"
-        actions={<Button size="sm" icon="add" onClick={() => setOpen(true)}>New invoice</Button>}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" variant="secondary" icon="redeem" onClick={() => setPromoOpen(true)}>Free-trial promo</Button>
+            <Button size="sm" icon="add" onClick={() => setOpen(true)}>New invoice</Button>
+          </div>
+        }
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -155,6 +161,7 @@ export function BillingPage() {
 
       <NewInvoiceModal open={open} onClose={() => setOpen(false)} />
       <EditInvoiceModal invoice={editing} onClose={() => setEditing(null)} />
+      {promoOpen && <PromoTrialModal onClose={() => setPromoOpen(false)} />}
     </div>
   )
 }
@@ -319,6 +326,126 @@ function EditInvoiceForm({ invoice, onClose }: { invoice: Invoice; onClose: () =
         </div>
       </form>
     </Modal>
+  )
+}
+
+/** A date `days` from today, as the YYYY-MM-DD a date input takes. */
+function isoDaysFromNow(days: number) {
+  const d = new Date()
+  d.setDate(d.getDate() + days)
+  return d.toLocaleDateString('en-CA')
+}
+
+/**
+ * Put every non-paying society on a free trial until a date, for promotions.
+ * Always previewed first: the server's dry run lists exactly who would change,
+ * and Apply sends the same date. Paying societies are never touched.
+ */
+function PromoTrialModal({ onClose }: { onClose: () => void }) {
+  const promo = usePromoTrial()
+  const toast = useToast()
+  const [until, setUntil] = useState(isoDaysFromNow(30))
+  const [preview, setPreview] = useState<PromoTrialReport | null>(null)
+
+  async function run(dryRun: boolean) {
+    try {
+      const report = await promo.mutateAsync({ until, dry_run: dryRun })
+      if (dryRun) {
+        setPreview(report)
+        return
+      }
+      const changed = report.extended.length + report.restarted.length + report.started.length
+      toast(`Free trial until ${shortDate(until)} applied to ${changed} ${changed === 1 ? 'society' : 'societies'}`)
+      onClose()
+    } catch (err) {
+      toast(apiErrorMessage(err, 'Could not run the promo'), 'error')
+    }
+  }
+
+  const changed = preview ? preview.extended.length + preview.restarted.length + preview.started.length : 0
+
+  return (
+    <Modal open onClose={onClose} title="Free-trial promo" subtitle="Every non-paying society on a free trial until one date" width={560}>
+      <div className="space-y-4">
+        <Field label="Free trial until" hint="Up to a year from today">
+          <input
+            type="date"
+            value={until}
+            min={isoDaysFromNow(1)}
+            max={isoDaysFromNow(366)}
+            onChange={(e) => {
+              setUntil(e.target.value)
+              setPreview(null) // a preview is only good for the date it was run with
+            }}
+            className="input"
+          />
+        </Field>
+
+        <ul className="space-y-1 text-[13px] text-muted">
+          <li>• Trials ending sooner are extended to this date.</li>
+          <li>• Overdue, cancelled and expired societies restart on a trial; their unpaid invoices are voided.</li>
+          <li>• Societies suspended for non-payment are reactivated. Suspensions made by staff stay.</li>
+          <li>• <span className="font-medium text-ink-soft">Paying societies are not touched</span> and keep being billed.</li>
+        </ul>
+
+        {preview && (
+          <div className="rounded-lg border border-line bg-sand/50 p-3.5">
+            <div className="mb-2 text-[13px] font-semibold text-ink">
+              {changed === 0 ? 'Nothing would change' : `${changed} ${changed === 1 ? 'society' : 'societies'} would get the trial`}
+            </div>
+            <PromoLine label="Trial extended" names={preview.extended} />
+            <PromoLine label="Restarted on a trial" names={preview.restarted} />
+            <PromoLine label="Given a first subscription" names={preview.started} />
+            <PromoLine label="Invoices voided" names={preview.voided_invoices} mono />
+            <PromoLine label="Reactivated" names={preview.reactivated} />
+            <PromoLine label="Stay suspended (by staff)" names={preview.left_suspended} tone="gold" />
+            <PromoLine label="Already free for longer" names={preview.already_longer} muted />
+            <PromoLine label="Paying — untouched" names={preview.paying} muted />
+            <PromoLine label="No plan fits — skipped" names={preview.no_plan} tone="gold" />
+          </div>
+        )}
+
+        <div className="flex justify-end gap-2 pt-1">
+          <Button type="button" variant="secondary" size="sm" onClick={onClose}>Cancel</Button>
+          {!preview ? (
+            <Button size="sm" icon="visibility" disabled={!until} loading={promo.isPending} onClick={() => run(true)}>
+              Preview
+            </Button>
+          ) : (
+            <Button size="sm" icon="redeem" disabled={changed === 0} loading={promo.isPending} onClick={() => run(false)}>
+              Apply to {changed} {changed === 1 ? 'society' : 'societies'}
+            </Button>
+          )}
+        </div>
+      </div>
+    </Modal>
+  )
+}
+
+/** One row of the promo preview: a count, and the names behind it. */
+function PromoLine({
+  label,
+  names,
+  mono = false,
+  muted = false,
+  tone,
+}: {
+  label: string
+  names: string[]
+  mono?: boolean
+  muted?: boolean
+  tone?: 'gold'
+}) {
+  if (names.length === 0) return null
+  const shown = names.slice(0, 6).join(', ') + (names.length > 6 ? ` and ${names.length - 6} more` : '')
+  return (
+    <div className={`flex gap-3 py-1 text-[13px] ${muted ? 'text-muted-2' : 'text-ink-soft'}`}>
+      <span className={`w-8 shrink-0 text-right font-semibold tnum ${tone === 'gold' ? 'text-gold-deep' : ''}`}>{names.length}</span>
+      <span className="min-w-0">
+        <span className="font-medium">{label}</span>
+        <span className={`block truncate text-xs text-muted-2 ${mono ? 'font-mono' : ''}`} title={names.join(', ')}>{shown}</span>
+      </span>
+    </div>
   )
 }
 

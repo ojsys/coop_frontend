@@ -740,6 +740,37 @@ export function useCrudAction(resource: string) {
   })
 }
 
+/** What a free-trial promo changed (or, as a preview, would change). Each
+ *  list holds society names, except voided_invoices (invoice numbers). */
+export interface PromoTrialReport {
+  until: string
+  dry_run: boolean
+  extended: string[]
+  restarted: string[]
+  started: string[]
+  already_longer: string[]
+  paying: string[]
+  no_plan: string[]
+  voided_invoices: string[]
+  reactivated: string[]
+  left_suspended: string[]
+}
+
+/** POST /subscriptions/promo-trial/ — every non-paying society on a free
+ *  trial until a date. `dry_run` previews without writing anything. */
+export function usePromoTrial() {
+  const invalidate = useInvalidateAll()
+  return useMutation({
+    mutationFn: async (input: { until: string; dry_run: boolean }) => {
+      const { data } = await api.post<PromoTrialReport>('/subscriptions/promo-trial/', input)
+      return data
+    },
+    onSuccess: (data) => {
+      if (!data.dry_run) invalidate()
+    },
+  })
+}
+
 export const usePlansCrud = () => useCrud('plans')
 export const useSubscriptionsCrud = () => useCrud('subscriptions')
 export const useInvoicesCrud = () => useCrud('invoices')
