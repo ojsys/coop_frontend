@@ -18,12 +18,14 @@ IBM Plex Mono; Material Symbols Rounded icons.
 ## Run it (with the backend)
 
 ```bash
-# 1. Backend on :8000  (from the repo root)
+# 1. Backend on :8000  (from ../backend, its own git repo)
+cd ../backend
 .venv/bin/python manage.py migrate
 .venv/bin/python manage.py seed_demo
 .venv/bin/python manage.py runserver
 
 # 2. Frontend on :5173  (this directory)
+cd ../frontend
 npm install
 npm run dev
 ```
@@ -53,7 +55,10 @@ src/
   lib/         formatting (naira, dates, statement math)
   console/     Surface 1 — Admin Console (shell + pages)
   member/      Surface 2 — Member App (phone shell + pages)
-  platform/    Surface 3 — Platform Command Center (shell + pages + mockData)
+  platform/    Surface 3 — Platform Command Center (shell + pages)
+  billing/     public invoice payment page
+  marketing/   public pages (landing, signup, directory, society, privacy/legal, account deletion)
+  refer/       referral programme pages
 ```
 
 Design tokens live in `src/theme.css` (`--color-green`, `--color-gold`,
@@ -68,11 +73,11 @@ headline tiles + contributions chart + recently-provisioned, the
 cooperatives-by-state chart, MRR (derived from each tenant's actual plan tier),
 platform reconciliation, and the billing tier counts are all **live**.
 
-A few panels still have **no backing API** (churn-risk model, cohort retention,
-MAU / NRR / activation, invoices, white-label domains, onboarding pipeline,
-provider & system health) — they arrive with the rest of the Phase 3 platform
-backend. Those render a **Sample** badge and draw from
-`src/platform/mockData.ts`; swap them for live hooks as the endpoints land.
+The other platform pages (billing, white-label domains, onboarding, provider
+and system health, settings) now read from their own `platform_admin`
+endpoints. The old `src/platform/mockData.ts` is gone and no page renders the
+**Sample** badge any more (`src/ui/SampleBadge.tsx` is kept but unused); the
+only sample data left is the labelled preview card in Platform Settings.
 
 ## Scripts
 

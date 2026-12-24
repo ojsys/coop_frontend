@@ -41,13 +41,14 @@ Core), and most of Phase 2 (Governance & Reach)** backend from the PRD:
 - **Reports & dashboards** — society dashboard (collections, savings, arrears,
   participation, 6-month trend, reconciliation), contribution summary, arrears
   report, and **PDF member statements** (reportlab).
-- **REST API** (DRF, token auth) + a demo seed + a full test suite (49 tests)
-  covering financial integrity, tenant isolation, ledger immutability, every
-  reconciliation outcome, voting integrity, audit immutability, and reporting.
+- **REST API** (DRF, token auth) + a demo seed + a full test suite (about 1,300
+  tests across 110+ files in `backend/tests/`) covering financial integrity,
+  tenant isolation, ledger immutability, every reconciliation outcome, voting
+  integrity, audit immutability, and reporting.
 
 ## Tech stack
 
-Django 5.2 · Django REST Framework · SQLite (dev) / PostgreSQL (prod) · pytest.
+Django 5.2 · Django REST Framework · SQLite (dev) / MySQL or MariaDB via PyMySQL (prod, cPanel) · pytest.
 
 ## Quick start
 
