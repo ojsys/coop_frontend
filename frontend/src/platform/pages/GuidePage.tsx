@@ -115,7 +115,7 @@ const SECTIONS: GuideSection[] = [
     id: 'billing',
     title: 'Billing',
     icon: 'receipt_long',
-    keywords: 'plans pricing subscriptions invoices mrr tiers',
+    keywords: 'plans pricing subscriptions invoices mrr tiers promo free trial',
     body: (
       <>
         <p>
@@ -128,6 +128,52 @@ const SECTIONS: GuideSection[] = [
           appear, cheapest first. Change a price here and the site follows with
           no deploy. If the pricing section shows “talk to us”, it means there
           are no active plans.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'free-trial-promo',
+    title: 'Free-trial promotions',
+    icon: 'celebration',
+    keywords: 'promo promotion free trial extend all every cooperative campaign discount void invoices reactivate',
+    body: (
+      <>
+        <p>
+          To run a promotion, put every society that is not paying on a free
+          trial until one date. You do this in one action, not society by
+          society. Open <strong>Billing</strong> and click{' '}
+          <strong>Free-trial promo</strong>.
+        </p>
+        <Steps
+          items={[
+            <>Pick the date the free trial should run until: after today and at most a year away.</>,
+            <>Click <strong>Preview</strong>. Nothing changes yet. You see how many societies fall into each group, with their names.</>,
+            <>Check the list, then click <strong>Apply</strong>. If you change the date, preview again first.</>,
+          ]}
+        />
+        <p>What happens to each society:</p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li><strong>On a trial that ends sooner</strong>: extended to your date. A trial that already ends later is left alone.</li>
+          <li><strong>Overdue, cancelled or with an expired trial</strong>: restarts on a trial from today. Its unpaid invoices are marked <strong>Void</strong>, kept on record and not deleted.</li>
+          <li><strong>Suspended for non-payment</strong>: reactivated.</li>
+          <li><strong>Paying (Active)</strong>: not touched, and keeps being billed.</li>
+        </ul>
+        <p>
+          The trial-ending reminder emails (7, 3 and 1 day out) start again for
+          the new date. During the trial a society has its own plan’s features,
+          as on any trial. Every change is in the audit log under your name.
+        </p>
+        <Caution>
+          A society that <strong>staff suspended by hand</strong> stays
+          suspended. That suspension may be for fraud or compliance, which a
+          promotion must not lift. The preview lists these societies
+          separately: review each one on its own.
+        </Caution>
+        <p>
+          The promo does not tell societies about it. To announce it, apply the
+          promo first, then go to <strong>Email</strong> and write to{' '}
+          <strong>On their free trial</strong>.
         </p>
       </>
     ),
