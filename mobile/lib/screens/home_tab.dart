@@ -8,6 +8,7 @@ import 'loans_screen.dart';
 import 'savings_goals_screen.dart';
 import 'dividends_screen.dart';
 import 'cooperatives_sheet.dart';
+import 'subscription_notice.dart';
 
 class HomeTab extends StatefulWidget {
   const HomeTab({
@@ -130,6 +131,10 @@ class _HomeTabState extends State<HomeTab> {
             ),
           ),
         ),
+        // Officers only: the free trial (a promotion included) and when it
+        // ends, or that the subscription has ended.
+        SubscriptionNotice(
+            membership: m, padding: const EdgeInsets.only(top: 12)),
         // Header: greeting + avatar
         Padding(
           padding: const EdgeInsets.only(top: 8, bottom: 16),

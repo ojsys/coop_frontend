@@ -781,6 +781,10 @@ class Membership {
     required this.shareCapital,
     this.features,
     this.kind = 'member',
+    this.isOfficer = false,
+    this.planStatus,
+    this.renewsOn,
+    this.lapsed = false,
   });
   final int id;
   final int cooperativeId;
@@ -802,6 +806,20 @@ class Membership {
   final String kind;
   bool get isMember => kind != 'non_member';
 
+  /// Computed by the server from the role's permissions — never inferred
+  /// from the role's name. Officers are the ones told about the trial.
+  final bool isOfficer;
+
+  /// The society's subscription: 'trial', 'active', 'past_due', 'canceled',
+  /// or null when it is not on one. [renewsOn] is when the current period
+  /// (or the free trial, including a promotion) ends, as YYYY-MM-DD.
+  final String? planStatus;
+  final String? renewsOn;
+
+  /// Past due, cancelled, or a trial that ended unpaid. The web console
+  /// locks officers down to renewing while this is true.
+  final bool lapsed;
+
   factory Membership.fromJson(Map<String, dynamic> j) {
     final plan = j['plan'] as Map<String, dynamic>?;
     return Membership(
@@ -813,6 +831,10 @@ class Membership {
       roleName: j['role_name'] as String?,
       shareCapital: double.tryParse('${j['share_capital']}') ?? 0,
       kind: j['kind'] as String? ?? 'member',
+      isOfficer: j['is_officer'] as bool? ?? false,
+      planStatus: plan?['status'] as String?,
+      renewsOn: plan?['renews_on'] as String?,
+      lapsed: plan?['lapsed'] as bool? ?? false,
       features: plan?['features'] == null
           ? null
           : List<String>.from(plan!['features'] as List),

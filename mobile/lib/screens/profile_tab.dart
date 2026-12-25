@@ -12,6 +12,7 @@ import 'legal_webview.dart';
 import 'refer_screen.dart';
 import '../widgets.dart';
 import 'member_scaffold.dart';
+import 'subscription_notice.dart';
 
 class ProfileTab extends StatefulWidget {
   const ProfileTab({
@@ -510,6 +511,9 @@ class _ProfileTabState extends State<ProfileTab> {
                   fontSize: 24,
                   fontWeight: FontWeight.w700)),
         ),
+        SubscriptionNotice(
+            membership: widget.session.membership,
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8)),
         AppCard(
           child: Row(
             children: [

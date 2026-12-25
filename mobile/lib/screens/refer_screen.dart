@@ -155,8 +155,9 @@ class _ReferScreenState extends State<ReferScreen> {
                     const Text(
                         'Share your link with cooperatives you know. When one '
                         'signs up through it, you earn a share of every '
-                        'subscription payment it makes. The free first month '
-                        'earns nothing — you earn when they pay.',
+                        'subscription payment it makes. The free trial earns '
+                        'nothing, however long it runs — you earn when they '
+                        'pay.',
                         style: TextStyle(color: AppColors.muted, height: 1.4)),
                     const SizedBox(height: 8),
                     const Text(
